@@ -56,14 +56,16 @@ curl -s https://aiuto-web-production.up.railway.app/api/salud # {"estado":"ok","
 
 ## 4. Respaldos
 
-**Estado al 27 de noviembre: sin respaldos.** PITR apagado y sin horarios
-(`railway postgres pitr status` → `"enabled": false`; `schedule list` → `[]`). Es lo primero
-de la tarea 11:
+**Estado al 29 de noviembre de 2026:** PITR encendido, con respaldo diario (07:43 UTC, se guarda
+6 días) y semanal. El archivador de WAL arrancó después de reiniciar Postgres, porque activar PITR
+no basta sin ese reinicio. Respaldo manual `antes-de-salida-2026-11-29`
+(`b4291bcd-dd87-438b-9506-7df6d2bed95a`) bloqueado, sin caducidad. Cómo se encendió:
 
 ```bash
 railway postgres pitr schedule set --daily --weekly --service Postgres
 railway postgres pitr enable --service Postgres
-railway postgres pitr status --service Postgres --json        # → "enabled": true
+railway restart --service Postgres --yes                      # sin esto el archivador no corre
+railway postgres pitr status --service Postgres --json        # → "enabled": true, "archiverHealthy": true
 ```
 
 Respaldo manual (obligatorio antes de cualquier operación destructiva sobre datos reales, en la
@@ -118,9 +120,8 @@ railway usage limit status --workspace "Atlas Tech" --target workspace --json
 railway usage limit set --workspace "Atlas Tech" --target workspace --soft <aviso> --hard <límite> --json
 ```
 
-El 26 de noviembre el tope era de 30 USD y se rebasó (30.60 USD del periodo 28/oct–28/nov). Hoy
-es de 35 USD sin aviso suave. Recomendación: un aviso suave por debajo del gasto normal y el tope
-duro a más del doble, para que el aviso llegue antes que el apagón.
+El 26 de noviembre el tope era de 30 USD y se rebasó (30.60 USD del periodo 28/oct–28/nov). Desde el 29
+de noviembre: aviso suave en 25 USD y tope duro en 35 USD.
 
 ## 8. Cuentas
 
