@@ -58,6 +58,8 @@ COPY --from=builder --chown=nextjs:nodejs /app/apps/web/.next/standalone ./
 
 # `standalone` NO copia los estáticos: sin esto la aplicación sirve HTML sin CSS.
 COPY --from=builder --chown=nextjs:nodejs /app/apps/web/.next/static ./apps/web/.next/static
+# Tampoco copia `public/`: sin esto el logo del encabezado y del pie da 404.
+COPY --from=builder --chown=nextjs:nodejs /app/apps/web/public ./apps/web/public
 
 # El esquema, para poder correr `migrate deploy` antes de servir.
 COPY --from=builder --chown=nextjs:nodejs /app/packages/db/prisma ./packages/db/prisma
