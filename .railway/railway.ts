@@ -38,7 +38,6 @@ export default defineRailway(() => {
       DATABASE_URL: preserve(),
       EMAIL_FROM: preserve(),
       EQUIPO_EMAIL: preserve(),
-      MODO_QA: preserve(),
       NODE_ENV: preserve(),
       PORT: preserve(),
       TAREAS_SECRET: preserve(),

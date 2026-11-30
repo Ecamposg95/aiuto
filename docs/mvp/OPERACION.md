@@ -34,7 +34,7 @@ Se capturan **directo** en Railway (y en GitHub cuando aplica). Nunca en el repo
 | `EMAIL_FROM`, `EQUIPO_EMAIL` | Remitente y buzón del equipo | — |
 | `EMAIL_API_KEY` | Llave de Resend | Sin ella no sale ningún correo. **Al crearla, agrégala a `.railway/railway.ts` con `preserve()`** o el siguiente `config apply` la borra |
 | `WHATSAPP_NUMERO` | Botón de WhatsApp (solo dígitos, con lada: `521…`) | Vacía = no hay botón. Ya está declarada en `railway.ts`: **créala antes del siguiente `config apply`** |
-| `MODO_QA` | Habilita el relleno de ejemplo en los formularios de vacante | **Debe quitarse en producción** antes de abrir (H6) |
+| `MODO_QA` | Habilita el relleno de ejemplo en los formularios de vacante | Solo en local. Se quitó de producción el 30 de noviembre de 2026 y ya no está en `railway.ts` |
 
 Regla de `railway.ts`: cada variable que viva en Railway tiene que estar declarada ahí con
 `preserve()`. Una variable que exista en Railway y no esté en el archivo, el `apply` la elimina.
@@ -154,6 +154,13 @@ ni la bitácora: quedan sin autor. Antes de borrar en producción, respaldo manu
 ```bash
 DATABASE_URL=<prod> pnpm db:seed:qa --revisar    # tiene que decir "Limpio" antes de abrir
 DATABASE_URL=<prod> pnpm db:seed:qa --limpiar    # con respaldo previo
+```
+
+El 30 de noviembre de 2026 se limpió producción (8 empresas, 23 vacantes, 15 postulaciones,
+5 cuentas, 4 solicitudes y 6 asesorías de QA), con el respaldo `antes-de-limpiar-qa-2026-11-30`
+previo. Desde entonces `--revisar` dice "Limpio".
+
+```bash
 BASE=https://aiuto-web-production.up.railway.app node tools/qa/salida.mjs   # puerta de salida
 ```
 
