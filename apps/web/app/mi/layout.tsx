@@ -1,7 +1,9 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { exigirCandidato } from '@/lib/sesion'
 import { sinLeer } from '@/lib/notificaciones'
 import { SalirBoton } from '@/app/panel/SalirBoton'
+import { Pestanas } from './Pestanas'
 
 export const dynamic = 'force-dynamic'
 
@@ -19,26 +21,24 @@ export default async function MiLayout({ children }: { children: React.ReactNode
   ] as const
 
   return (
-    <div className="wrap max-w-[78ch] py-6">
-      <header className="border-b-rule border-ink pb-5">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <p className="text-sm text-neutral">Tu cuenta en AIUTO</p>
-            <p className="mt-1 text-h2">{nombre}</p>
-          </div>
+    <>
+      <div className="sticky top-0 z-40 border-b-px border-line/70 bg-white/85 backdrop-blur-xl">
+        <div className="wrap flex max-w-[78ch] items-center justify-between py-3">
+          <Link href="/" className="inline-block">
+            <Image src="/aiuto-lockup.png" alt="AIUTO" width={104} height={35} priority />
+          </Link>
           <SalirBoton />
         </div>
+      </div>
+      <div className="wrap max-w-[78ch] py-6">
+        <header className="border-b-px border-line pb-5">
+          <p className="antetitulo">Tu cuenta en AIUTO</p>
+          <p className="mt-2 text-h2">{nombre}</p>
+          <Pestanas secciones={SECCIONES} />
+        </header>
 
-        <nav className="mt-5 flex flex-wrap gap-5" aria-label="Secciones de tu cuenta">
-          {SECCIONES.map(([ruta, etiqueta]) => (
-            <Link key={ruta} href={ruta} className="text-ink-2 transition hover:text-purple">
-              {etiqueta}
-            </Link>
-          ))}
-        </nav>
-      </header>
-
-      <div className="mt-7">{children}</div>
-    </div>
+        <div className="mt-7">{children}</div>
+      </div>
+    </>
   )
 }

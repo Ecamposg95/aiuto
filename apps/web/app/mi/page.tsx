@@ -70,11 +70,11 @@ export default async function MisPostulaciones() {
         {postulaciones.map((p) => (
           <li
             key={p.id}
-            className="border-t-rule border-ink py-6"
+            className="border-t-px border-line py-6"
             style={{ borderTopColor: esEstadoFinal(p.estado) ? '#d6d3d1' : undefined }}
           >
             <span
-              className="px-2 py-1 text-label uppercase"
+              className="rounded-full px-3 py-1 text-label uppercase"
               style={{
                 backgroundColor: p.vacante.category.colorTint,
                 color: p.vacante.category.colorDark,

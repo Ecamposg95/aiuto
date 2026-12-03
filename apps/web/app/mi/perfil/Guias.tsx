@@ -5,7 +5,7 @@
 export function Guias() {
   return (
     <section className="mt-6 grid gap-3">
-      <details className="border-px border-line p-4">
+      <details className="rounded-tarjeta border-px border-line p-4">
         <summary className="cursor-pointer text-h4">Cómo armar un CV que sí se lee</summary>
         <ul className="mt-3 list-disc pl-5 text-ink-2">
           <li>Dos cuartillas como máximo si tienes experiencia; una si vas empezando.</li>
@@ -17,7 +17,7 @@ export function Guias() {
           <li>Si usas foto, que sea profesional, a color y con expresión amable.</li>
         </ul>
       </details>
-      <details className="border-px border-line p-4">
+      <details className="rounded-tarjeta border-px border-line p-4">
         <summary className="cursor-pointer text-h4">Cómo grabar tu video pitch</summary>
         <p className="mt-3 text-ink-2">Alrededor de un minuto; dos como máximo. Cuenta, con tus palabras:</p>
         <ol className="mt-2 list-decimal pl-5 text-ink-2">

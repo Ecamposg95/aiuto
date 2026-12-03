@@ -44,10 +44,10 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       </aside>
 
       <main className="min-w-0">
-        <div className="flex items-center justify-end border-b-rule border-ink px-5 py-3 lg:px-7">
+        <div className="flex items-center justify-end border-b-px border-line bg-white/85 px-5 py-3 backdrop-blur-xl lg:sticky lg:top-0 lg:z-30 lg:px-7">
           <SalirBoton />
         </div>
-        <div className="px-5 py-6 lg:px-7">{children}</div>
+        <div className="px-5 py-6 lg:px-7 lg:py-7">{children}</div>
       </main>
     </div>
   )

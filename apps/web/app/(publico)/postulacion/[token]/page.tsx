@@ -69,7 +69,7 @@ export default async function PaginaPostulacion({
         {postulacion.vacante.company.nombre} · {postulacion.vacante.ubicacion}
       </p>
 
-      <div className={`mt-6 border-rule p-5 ${estado.final ? 'border-line bg-off' : 'border-ink'}`}>
+      <div className={`mt-6 rounded-tarjeta border-px p-5 ${estado.final ? 'border-line bg-off' : 'border-ink'}`}>
         <h2 className="text-h2">{estado.titulo}</h2>
         <p className="mt-3 text-ink-2">{estado.explicacion}</p>
         <p className="mt-5 text-sm text-neutral">
@@ -77,7 +77,7 @@ export default async function PaginaPostulacion({
         </p>
       </div>
 
-      <dl className="mt-7 border-t-rule border-ink">
+      <dl className="mt-7 border-t-px border-line">
         <Dato termino="Te postulaste el" valor={formato.format(postulacion.creadoEn)} />
         <Dato termino="A nombre de" valor={postulacion.nombre} />
         <Dato termino="Correo" valor={postulacion.correo} />

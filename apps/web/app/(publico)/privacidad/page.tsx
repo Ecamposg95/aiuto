@@ -101,7 +101,7 @@ export default function Privacidad() {
         Particulares.
       </p>
 
-      <p className="mt-5 border-rule border-operaciones bg-operaciones-tint p-4 text-sm">
+      <p className="mt-5 rounded-tarjeta border-px border-operaciones/40 bg-operaciones-tint p-4 text-sm">
         <strong>Borrador pendiente de revisión legal.</strong> Los datos marcados como{' '}
         {PENDIENTE} deben completarse, y el texto debe validarse con quien tenga la
         responsabilidad legal, antes de abrir el registro al público.
@@ -109,7 +109,7 @@ export default function Privacidad() {
 
       {SECCIONES.map((s) => (
         <section key={s.titulo} className="mt-7">
-          <h2 className="text-h3 border-b-rule border-ink pb-2">{s.titulo}</h2>
+          <h2 className="text-h3 border-b-px border-line pb-2">{s.titulo}</h2>
           {s.cuerpo.map((parrafo) => (
             <p key={parrafo} className="mt-4 text-ink-2">
               {parrafo}

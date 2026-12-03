@@ -22,7 +22,7 @@ export function BuscadorBolsa({
 
   return (
     <div className="mt-6">
-      <form method="get" action="/bolsa" className="border-rule border-ink p-4">
+      <form method="get" action="/bolsa" className="rounded-tarjeta border-px border-line bg-white p-4">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr_auto] lg:items-end">
           <label className="block">
             <span className="label block">Qué buscas</span>
@@ -134,12 +134,12 @@ function Enlace({
       href={href}
       aria-current={activo ? 'true' : undefined}
       style={{ borderColor: activo && color ? color : undefined }}
-      className={`border-px px-3 py-2 text-sm transition ${
-        activo ? 'border-rule border-ink bg-off text-ink' : 'border-line text-ink-2 hover:border-ink'
+      className={`rounded-full border-px px-4 py-2 text-sm transition ${
+        activo ? 'border-ink bg-ink text-white' : 'border-line bg-white text-ink-2 hover:border-ink'
       }`}
     >
       {texto}
-      {cuenta !== undefined && <span className="ml-1 text-neutral">({cuenta})</span>}
+      {cuenta !== undefined && <span className="ml-1 opacity-60">({cuenta})</span>}
     </Link>
   )
 }

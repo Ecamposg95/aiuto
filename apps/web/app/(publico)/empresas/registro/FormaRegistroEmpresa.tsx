@@ -11,9 +11,9 @@ export function FormaRegistroEmpresa() {
   const valor = (c: string) => estado.valores?.[c] ?? ''
 
   return (
-    <form action={accion} key={estado.intento ?? 0} className="mt-6 border-rule border-ink p-5">
+    <form action={accion} key={estado.intento ?? 0} className="mt-6 rounded-tarjeta border-px border-line bg-white p-5">
       <fieldset>
-        <legend className="label border-b-rule border-ink pb-2">La empresa</legend>
+        <legend className="label border-b-px border-line pb-2">La empresa</legend>
         <Campo etiqueta="Nombre de la empresa" nombre="empresa" falla={falla('empresa')} valor={valor('empresa')} autoComplete="organization" />
         <Campo etiqueta="Ciudad" nombre="ubicacion" falla={falla('ubicacion')} valor={valor('ubicacion')} />
         <Campo etiqueta="Sitio web (opcional)" nombre="sitio" tipo="url" falla={falla('sitio')} valor={valor('sitio')} requerido={false} />
@@ -24,7 +24,7 @@ export function FormaRegistroEmpresa() {
       </fieldset>
 
       <fieldset className="mt-6">
-        <legend className="label border-b-rule border-ink pb-2">Quién recluta</legend>
+        <legend className="label border-b-px border-line pb-2">Quién recluta</legend>
         <Campo etiqueta="Tu nombre" nombre="nombre" falla={falla('nombre')} valor={valor('nombre')} autoComplete="name" />
         <Campo etiqueta="Tu puesto (opcional)" nombre="puesto" falla={falla('puesto')} valor={valor('puesto')} requerido={false} />
         <Campo etiqueta="Correo de trabajo" nombre="correo" tipo="email" falla={falla('correo')} valor={valor('correo')} autoComplete="email" />

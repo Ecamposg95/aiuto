@@ -40,19 +40,19 @@ export function FormaPerfil({ perfil }: { perfil: Perfil }) {
   return (
     <form action={accion} key={llave} aria-label="Mi perfil">
       {estado.guardado && !estado.fallas && (
-        <p role="status" className="border-rule border-purple bg-purple-100 p-4">
+        <p role="status" className="rounded-tarjeta border-px border-purple-300 bg-purple-100 p-4">
           Guardado. Vuelve a cargar la página para ver qué te falta ahora.
         </p>
       )}
 
       {estado.fallas && estado.fallas.length > 0 && (
-        <p role="alert" className="border-rule border-operaciones bg-operaciones-tint p-4 text-sm">
+        <p role="alert" className="rounded-tarjeta border-px border-operaciones/40 bg-operaciones-tint p-4 text-sm">
           Revisa los campos marcados abajo. Lo demás que escribiste sigue ahí.
         </p>
       )}
 
       <section className="mt-7">
-        <h2 className="text-h3 border-b-rule border-ink pb-2">Lo básico</h2>
+        <h2 className="text-h3 border-b-px border-line pb-2">Lo básico</h2>
         <div className="mt-4 grid gap-4">
           <Campo
             etiqueta="Cómo te describes"
@@ -85,7 +85,7 @@ export function FormaPerfil({ perfil }: { perfil: Perfil }) {
       </section>
 
       <section className="mt-7">
-        <h2 className="text-h3 border-b-rule border-ink pb-2">Cómo contactarte</h2>
+        <h2 className="text-h3 border-b-px border-line pb-2">Cómo contactarte</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <Campo
             etiqueta="Teléfono"
@@ -105,7 +105,7 @@ export function FormaPerfil({ perfil }: { perfil: Perfil }) {
       </section>
 
       <section className="mt-7">
-        <h2 className="text-h3 border-b-rule border-ink pb-2">Lo que sabes hacer</h2>
+        <h2 className="text-h3 border-b-px border-line pb-2">Lo que sabes hacer</h2>
         <div className="mt-4 grid gap-4">
           <Campo
             etiqueta="Habilidades"
@@ -133,7 +133,7 @@ export function FormaPerfil({ perfil }: { perfil: Perfil }) {
       </section>
 
       <section className="mt-7">
-        <h2 className="text-h3 border-b-rule border-ink pb-2">Tu CV, tu pitch y tu LinkedIn</h2>
+        <h2 className="text-h3 border-b-px border-line pb-2">Tu CV, tu pitch y tu LinkedIn</h2>
         <div className="mt-4 grid gap-4">
           <Campo
             etiqueta="Liga a tu CV"
@@ -158,7 +158,7 @@ export function FormaPerfil({ perfil }: { perfil: Perfil }) {
             valor={valor('linkedin', perfil.linkedin ?? '')}
             falla={falla('linkedin')}
           />
-          <label className="flex items-start gap-3 border-px border-line p-3">
+          <label className="flex items-start gap-3 rounded-tarjeta border-px border-line p-3">
             <input
               type="checkbox"
               name="consentimiento"
@@ -182,7 +182,7 @@ export function FormaPerfil({ perfil }: { perfil: Perfil }) {
       {/* Barra de guardado fija: el formulario es largo y obligar a bajar hasta
           el final para guardar es trabajo extra. Lleva z-index para quedar por
           encima del contenido que pasa por debajo. */}
-      <div className="sticky bottom-0 z-10 border-t-rule border-ink bg-white py-4">
+      <div className="sticky bottom-0 z-10 border-t-px border-line bg-white py-4">
         <button type="submit" className="btn" disabled={pendiente}>
           {pendiente ? 'Guardando…' : 'Guardar cambios'}
         </button>

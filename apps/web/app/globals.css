@@ -48,18 +48,25 @@
     font-feature-settings: 'tnum';
   }
 
-  /* El riel. Fijo en escritorio; arriba y compacto en móvil. */
+  /* El riel. Claro, como el resto: la consola se distingue por la estructura,
+     no por un bloque oscuro. Fijo en escritorio; arriba y compacto en móvil. */
   .riel {
-    @apply bg-ink text-white;
+    @apply border-b-px border-line bg-off text-ink lg:border-b-0 lg:border-r-px;
   }
 
   .riel-enlace {
-    @apply flex items-center gap-3 border-l-4 border-transparent px-5 py-3
-           text-sm text-line transition hover:border-purple-300 hover:bg-purple-900 hover:text-white;
+    @apply mx-3 flex items-center gap-3 rounded-[10px] border-px border-transparent px-3 py-[10px]
+           text-sm text-ink-2 transition hover:bg-white hover:text-ink;
   }
 
   .riel-enlace[aria-current='page'] {
-    @apply border-purple-300 bg-purple-900 text-white;
+    @apply border-line bg-white font-medium text-ink shadow-tarjeta;
+  }
+
+  /* Contador de pendientes del riel y de las pestañas. */
+  .pendientes {
+    @apply cifras inline-flex min-w-[22px] items-center justify-center rounded-full bg-purple px-2 py-[1px]
+           text-[12px] font-semibold text-white;
   }
 
   /* Renglón de tablero: el color de la categoría entra como dato, no como
@@ -68,18 +75,24 @@
     @apply border-b-px border-line-soft border-l-4 pl-4 transition hover:bg-off;
   }
 
-  /* Estado. Lo que sigue abierto pesa; lo que ya se cerró se apaga. */
+  /* Estado: píldora con punto, como la insignia. Lo abierto pesa; lo cerrado
+     se apaga. */
   .estado {
-    @apply inline-flex items-center gap-2 px-2 py-1 text-label uppercase;
+    @apply inline-flex items-center gap-2 whitespace-nowrap rounded-full border-px px-3 py-[3px]
+           text-[11px] font-semibold uppercase tracking-[.08em];
+  }
+  .estado::before {
+    content: '';
+    @apply h-[6px] w-[6px] rounded-full bg-current;
   }
   .estado--abierto {
-    @apply bg-ink text-white;
+    @apply border-ink bg-ink text-white;
   }
   .estado--espera {
-    @apply bg-purple-100 text-purple-700;
+    @apply border-purple-300 bg-purple-100 text-purple-700;
   }
   .estado--cerrado {
-    @apply border-px border-line text-neutral;
+    @apply border-line bg-off text-neutral;
   }
 
   /* Tablero de cifras: el único momento fuerte del panel. */
@@ -92,7 +105,7 @@
     @apply w-full border-collapse text-sm;
   }
   .tabla th {
-    @apply border-b-rule border-ink pb-2 text-left text-label uppercase text-neutral;
+    @apply border-b-px border-line pb-2 text-left text-label uppercase text-neutral;
   }
   .tabla td {
     @apply border-b-px border-line-soft py-3 align-top;
@@ -102,31 +115,31 @@
     @apply mx-auto w-full max-w-wrap px-5 lg:px-7;
   }
 
-  /* Reglas de 2 px: el separador estructural del sistema. */
+  /* Separador estructural: línea fina. */
   .rule {
-    @apply border-t-rule border-ink;
+    @apply border-t-px border-line;
   }
 
   .label {
     @apply text-label uppercase text-neutral;
   }
 
-  /* Morado: el único color que invita a hacer clic. */
+  /* Morado: el único color que invita a hacer clic. Píldora, como en la portada. */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-control border-rule border-purple
-           bg-purple px-5 py-3 text-h4 text-white transition
-           hover:border-purple-700 hover:bg-purple-700
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border-px border-purple
+           bg-purple px-6 py-3 text-[15px] font-medium text-white transition
+           hover:border-purple-700 hover:bg-purple-700 hover:shadow-tarjeta
            disabled:cursor-not-allowed disabled:border-disabled disabled:bg-disabled;
   }
 
   .btn-secundario {
-    @apply inline-flex items-center justify-center gap-2 rounded-control border-rule border-ink
-           bg-white px-5 py-3 text-h4 text-ink transition hover:bg-off;
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border-px border-line
+           bg-white px-6 py-3 text-[15px] font-medium text-ink transition hover:border-ink;
   }
 
   .campo {
-    @apply w-full rounded-control border-px border-field bg-white px-3 py-3 text-body
-           placeholder:text-disabled focus:border-purple focus:outline-none;
+    @apply w-full rounded-[10px] border-px border-field bg-white px-3 py-3 text-body transition
+           placeholder:text-disabled focus:border-purple focus:outline-none focus:ring-4 focus:ring-purple-100;
   }
 
   .campo-error {
@@ -135,7 +148,7 @@
 
   /* Tarjeta: fondo claro, borde fino y esquinas suaves. */
   .tarjeta {
-    @apply rounded-tarjeta border-px border-line bg-white p-5;
+    @apply rounded-tarjeta border-px border-line bg-white p-5 shadow-tarjeta;
   }
 
   /* ---------------------------------------------------------- base Atlas

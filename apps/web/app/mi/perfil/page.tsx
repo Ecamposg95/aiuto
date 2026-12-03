@@ -25,7 +25,7 @@ export default async function MiPerfil() {
       </p>
 
       {perfil.rosterPreferencial && (
-        <p className="mt-5 border-rule border-purple bg-purple-100 p-4">
+        <p className="mt-5 rounded-tarjeta border-px border-purple-300 bg-purple-100 p-4">
           <strong>Estás en el roster preferencial.</strong> Tu perfil se revisa primero cuando
           entra una vacante que empata contigo.
         </p>
@@ -34,7 +34,7 @@ export default async function MiPerfil() {
       {/* Qué falta y por qué. Sin porcentajes: un «60 % completo» no le dice a
           nadie qué hacer, y el número sale de una ponderación inventada. */}
       {faltas.length > 0 ? (
-        <section className="mt-6 border-rule border-ink p-5">
+        <section className="mt-6 rounded-tarjeta border-px border-line bg-white p-5">
           <h2 className="text-h4">
             {faltas.length === 1
               ? 'Falta una cosa para que tu perfil trabaje a tu favor'
@@ -50,7 +50,7 @@ export default async function MiPerfil() {
           </ul>
         </section>
       ) : (
-        <p className="mt-6 border-rule border-ink bg-off p-4">
+        <p className="mt-6 rounded-tarjeta border-px border-line bg-off p-4">
           Tu perfil está completo. Nos alcanza para encontrarte cuando entre algo que empate
           contigo.{' '}
           <Link href="/bolsa" className="text-purple underline">

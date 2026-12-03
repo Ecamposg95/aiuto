@@ -46,7 +46,7 @@ export default async function Empresa({ params }: { params: Promise<{ slug: stri
       {empresa.ubicacion && <p className="mt-2 text-lead text-ink-2">{empresa.ubicacion}</p>}
 
       {/* Lo que esta empresa paga, según lo que ella misma publicó. */}
-      <section className="mt-7 border-rule border-ink p-5">
+      <section className="mt-7 rounded-tarjeta border-px border-line bg-white p-5">
         <h2 className="label">Lo que paga esta empresa</h2>
         {resumen.suficiente ? (
           <>
@@ -69,7 +69,7 @@ export default async function Empresa({ params }: { params: Promise<{ slug: stri
 
       {empresa.vacantes.length > 0 && (
         <section className="mt-7">
-          <h2 className="label border-b-rule border-ink pb-2">
+          <h2 className="label border-b-px border-line pb-2">
             {empresa.vacantes.length}{' '}
             {empresa.vacantes.length === 1 ? 'vacante abierta' : 'vacantes abiertas'}
           </h2>
@@ -78,7 +78,7 @@ export default async function Empresa({ params }: { params: Promise<{ slug: stri
               <li key={v.id} className="border-b-px border-line-soft">
                 <Link href={`/bolsa/${v.slug}`} className="group block py-5 transition hover:bg-off">
                   <span
-                    className="px-2 py-1 text-label uppercase"
+                    className="rounded-full px-3 py-1 text-label uppercase"
                     style={{ backgroundColor: v.category.colorTint, color: v.category.colorDark }}
                   >
                     {v.category.corto}

@@ -16,7 +16,7 @@ export function FormaRegistro() {
   const llave = estado.intento ?? 0
 
   return (
-    <form action={accion} key={llave} className="mt-6 border-rule border-ink p-5">
+    <form action={accion} key={llave} className="mt-6 rounded-tarjeta border-px border-line bg-white p-5">
       <Campo
         etiqueta="Nombre"
         nombre="nombre"

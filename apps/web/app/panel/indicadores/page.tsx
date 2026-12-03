@@ -96,15 +96,15 @@ export default async function PanelIndicadores() {
 function Seccion({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
     <section className="mt-8">
-      <h2 className="text-h3 border-b-rule border-ink pb-2">{titulo}</h2>
-      <dl className="mt-4 grid gap-5 sm:grid-cols-3">{children}</dl>
+      <h2 className="text-h3 border-b-px border-line pb-2">{titulo}</h2>
+      <dl className="mt-4 grid gap-3 sm:grid-cols-3">{children}</dl>
     </section>
   )
 }
 
 function Cifra({ valor, texto }: { valor: number | string | null; texto: string }) {
   return (
-    <div className="border-t-px border-line pt-3">
+    <div className="kpi px-4 py-4">
       <dd className="cifra">{valor === null ? <span className="text-h4 text-neutral">Sin datos</span> : valor}</dd>
       <dt className="mt-1 text-sm text-ink-2">{texto}</dt>
     </div>

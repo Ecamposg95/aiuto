@@ -47,7 +47,7 @@ export default async function Bandeja() {
 
       {/* El único momento fuerte del panel: las cifras dicen qué hay que hacer,
           no cómo se llama la tabla de donde salen. */}
-      <div className="mt-5 grid border-t-rule border-ink sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Cifra
           ruta="/panel/postulaciones"
           numero={sinRevisar}
@@ -74,7 +74,7 @@ export default async function Bandeja() {
       </div>
 
       <section className="mt-8">
-        <div className="flex flex-wrap items-baseline justify-between gap-3 border-b-rule border-ink pb-2">
+        <div className="flex flex-wrap items-baseline justify-between gap-3 border-b-px border-line pb-2">
           <h2 className="text-h3">Mensajes sin cerrar</h2>
           <p className="text-sm text-neutral">Los más viejos primero</p>
         </div>
@@ -92,7 +92,7 @@ export default async function Bandeja() {
                 style={{ borderLeftColor: s.category?.color ?? '#d6d3d1' }}
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-[16rem] flex-1">
                     <div className="flex flex-wrap items-center gap-3">
                       <span
                         className={`estado ${s.estado === 'NUEVA' ? 'estado--abierto' : 'estado--espera'}`}
@@ -126,7 +126,7 @@ export default async function Bandeja() {
                     )}
                   </div>
 
-                  <div className="flex shrink-0 flex-wrap gap-2">
+                  <div className="flex min-w-0 flex-wrap sm:shrink-0 gap-2">
                     {SIGUIENTES[s.estado].map((destino) => (
                       <form key={destino} action={cambiarEstadoSolicitud}>
                         <input type="hidden" name="id" value={s.id} />
@@ -161,7 +161,7 @@ function Cifra({
   return (
     <Link
       href={ruta}
-      className="group border-b-rule border-ink px-4 py-5 transition hover:bg-off sm:border-r-px sm:border-r-line sm:last:border-r-0"
+      className="group kpi block px-4 py-5"
     >
       <span className={`cifra ${urgente ? 'text-purple' : 'text-ink'}`}>{numero}</span>
       <span className="mt-1 block max-w-[22ch] text-sm text-ink-2">{hacer}</span>

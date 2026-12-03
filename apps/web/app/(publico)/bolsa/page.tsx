@@ -53,7 +53,7 @@ export default async function Bolsa({
       <BuscadorBolsa categorias={categorias} actual={params} />
 
       {vacantes.length === 0 ? (
-        <div className="mt-7 border-t-rule border-ink pt-5">
+        <div className="mt-7 border-t-px border-line pt-5">
           {buscando ? (
             <p className="text-ink-2">
               Prueba con menos filtros o con otra palabra.{' '}
@@ -78,11 +78,11 @@ export default async function Bolsa({
           {vacantes.map((v) => {
             const dias = diasRestantes(v.expiraEn, ahora)
             return (
-              <li key={v.id} className="border-t-rule border-ink">
+              <li key={v.id} className="border-t-px border-line">
                 <Link href={`/bolsa/${v.slug}`} className="group block py-5 transition hover:bg-off">
                   <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
                     <span
-                      className="px-2 py-1 text-label uppercase"
+                      className="rounded-full px-3 py-1 text-label uppercase"
                       style={{ backgroundColor: v.category.colorTint, color: v.category.colorDark }}
                     >
                       {v.category.corto}
@@ -109,7 +109,7 @@ export default async function Bolsa({
                   {v.conocimientos.length > 0 && (
                     <ul className="mt-3 flex flex-wrap gap-2" aria-label="Habilidades clave">
                       {v.conocimientos.slice(0, 5).map((c) => (
-                        <li key={c} className="border-px border-line px-2 py-[2px] text-sm">{c}</li>
+                        <li key={c} className="rounded-full border-px border-line bg-white px-3 py-[2px] text-sm">{c}</li>
                       ))}
                     </ul>
                   )}

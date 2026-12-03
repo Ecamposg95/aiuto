@@ -41,7 +41,7 @@ export function ListaVacantes({
   const r = (v: V) => <Renglon key={v.id} v={v} ahora={ahora} raiz={raiz} puedeAmpliar={puedeAmpliar} />
 
   if (vacantes.length === 0) {
-    return <p className="mt-6 border-t-rule border-ink pt-5 text-ink-2">{vacio}</p>
+    return <p className="mt-6 border-t-px border-line pt-5 text-ink-2">{vacio}</p>
   }
   return (
     <>
@@ -73,7 +73,7 @@ function Grupo({
 }) {
   return (
     <section className="mt-7">
-      <div className="flex items-baseline gap-3 border-b-rule border-ink pb-2">
+      <div className="flex items-baseline gap-3 border-b-px border-line pb-2">
         <h2 className="text-h3">{titulo}</h2>
         <span className="cifras text-sm text-neutral">{cuenta}</span>
       </div>
@@ -128,10 +128,10 @@ function Renglon({ v, ahora, raiz, puedeAmpliar }: { v: V; ahora: Date; raiz: st
           </p>
         </div>
 
-        <div className="flex shrink-0 flex-wrap items-center gap-3">
+        <div className="flex min-w-0 flex-wrap sm:shrink-0 items-center gap-3">
           <Link
             href={`${raiz}/vacantes/${v.id}/editar`}
-            className="border-px border-line px-3 py-2 text-sm text-ink-2 transition hover:border-ink"
+            className="rounded-full border-px border-line bg-white px-3 py-2 text-sm text-ink-2 transition hover:border-ink"
           >
             Editar
           </Link>
@@ -139,7 +139,7 @@ function Renglon({ v, ahora, raiz, puedeAmpliar }: { v: V; ahora: Date; raiz: st
             <>
               <Link
                 href={`/bolsa/${v.slug}`}
-                className="border-px border-line px-3 py-2 text-sm text-ink-2 transition hover:border-ink"
+                className="rounded-full border-px border-line bg-white px-3 py-2 text-sm text-ink-2 transition hover:border-ink"
               >
                 Ver publicada
               </Link>
@@ -149,14 +149,14 @@ function Renglon({ v, ahora, raiz, puedeAmpliar }: { v: V; ahora: Date; raiz: st
               </form>
               <form action={cerrarVacante}>
                 <input type="hidden" name="id" value={v.id} />
-                <button className="border-px border-line px-3 py-2 text-sm text-ink-2 transition hover:border-ink">
+                <button className="rounded-full border-px border-line bg-white px-3 py-2 text-sm text-ink-2 transition hover:border-ink">
                   Cerrar sin cubrir
                 </button>
               </form>
               {puedeAmpliar && !v.ampliadaEn && (
                 <form action={ampliarVacante}>
                   <input type="hidden" name="id" value={v.id} />
-                  <button className="border-px border-line px-3 py-2 text-sm text-ink-2 transition hover:border-ink">
+                  <button className="rounded-full border-px border-line bg-white px-3 py-2 text-sm text-ink-2 transition hover:border-ink">
                     Ampliar a 60 días
                   </button>
                 </form>

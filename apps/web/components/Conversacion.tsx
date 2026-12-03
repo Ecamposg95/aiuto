@@ -32,7 +32,7 @@ export function Conversacion({
 
   return (
     <section className="mt-8">
-      <h2 className="label border-b-rule border-ink pb-2">Mensajes</h2>
+      <h2 className="label border-b-px border-line pb-2">Mensajes</h2>
 
       {mensajes.length === 0 ? (
         <p className="mt-4 text-ink-2">
@@ -59,7 +59,7 @@ export function Conversacion({
       )}
 
       {sinCuenta ? (
-        <p className="mt-4 border-px border-line bg-off p-3 text-sm text-ink-2">
+        <p className="mt-4 rounded-tarjeta border-px border-line bg-off p-3 text-sm text-ink-2">
           Esta persona se postuló sin cuenta y no puede leer mensajes aquí. Contáctala por correo o
           teléfono y registra el contacto.
         </p>

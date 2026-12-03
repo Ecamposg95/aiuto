@@ -35,7 +35,7 @@ export default async function PanelAlertas() {
       </p>
 
       <section className="mt-7">
-        <h2 className="text-h3 border-b-rule border-ink pb-2">
+        <h2 className="text-h3 border-b-px border-line pb-2">
           Por atender <span className="cifras text-sm text-neutral">{abiertas.length}</span>
         </h2>
         {abiertas.length === 0 && <p className="mt-4 text-ink-2">Ninguna. Todas las empresas están contactando a sus candidatos.</p>}
@@ -56,7 +56,7 @@ export default async function PanelAlertas() {
                   {a.company.contactoTel && <span className="cifras"> · {a.company.contactoTel}</span>}
                 </p>
                 <div className="mt-3 flex flex-wrap items-end gap-2">
-                  <Link href={`/panel/postulaciones?vacante=${a.vacante.id}`} className="border-px border-line px-3 py-2 text-sm text-ink-2 hover:border-ink">
+                  <Link href={`/panel/postulaciones?vacante=${a.vacante.id}`} className="rounded-full border-px border-line bg-white px-3 py-2 text-sm text-ink-2 hover:border-ink">
                     Ver postulaciones
                   </Link>
                   <form action={resolverAlerta} className="flex flex-wrap items-end gap-2">
@@ -66,7 +66,7 @@ export default async function PanelAlertas() {
                       <input name="nota" maxLength={500} className="campo mt-1" placeholder="Sigue activo, revisan el lunes" />
                     </label>
                     <button name="estado" value="ATENDIDA" className="btn-secundario px-3 py-2 text-sm">Ya hablé con la empresa</button>
-                    <button name="estado" value="DESCARTADA" className="border-px border-line px-3 py-2 text-sm text-ink-2 hover:border-ink">Descartar</button>
+                    <button name="estado" value="DESCARTADA" className="rounded-full border-px border-line bg-white px-3 py-2 text-sm text-ink-2 hover:border-ink">Descartar</button>
                   </form>
                 </div>
               </li>
@@ -77,7 +77,7 @@ export default async function PanelAlertas() {
 
       {cerradas.length > 0 && (
         <section className="mt-8">
-          <h2 className="text-h3 border-b-rule border-ink pb-2">
+          <h2 className="text-h3 border-b-px border-line pb-2">
             Atendidas <span className="cifras text-sm text-neutral">{cerradas.length}</span>
           </h2>
           <ul>

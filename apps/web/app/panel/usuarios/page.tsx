@@ -49,14 +49,14 @@ export default async function PanelUsuarios({ searchParams }: { searchParams: Pr
   return (
     <>
       <h1 className="text-h2">Usuarios</h1>
-      <dl className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-5">
+      <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
         {(Object.keys(ROL) as Rol[]).map((r) => (
-          <div key={r} className="border-t-px border-line pt-3">
+          <div key={r} className="kpi px-4 py-4">
             <dd className="cifra">{porRol.find((p) => p.rol === r)?._count ?? 0}</dd>
             <dt className="text-sm text-ink-2">{ROL[r]}</dt>
           </div>
         ))}
-        <div className="border-t-px border-line pt-3">
+        <div className="kpi px-4 py-4">
           <dd className="cifra">{desactivadas}</dd>
           <dt className="text-sm text-ink-2">Desactivadas</dt>
         </div>
@@ -105,7 +105,7 @@ export default async function PanelUsuarios({ searchParams }: { searchParams: Pr
                       <form action={cambiarRolEquipo}>
                         <input type="hidden" name="id" value={u.id} />
                         <input type="hidden" name="rol" value={u.rol === 'STAFF_ADMIN' ? 'STAFF_OPERADOR' : 'STAFF_ADMIN'} />
-                        <button className="border-px border-line px-3 py-[6px] text-ink-2 hover:border-ink">
+                        <button className="rounded-full border-px border-line bg-white px-3 py-[6px] text-ink-2 hover:border-ink">
                           {u.rol === 'STAFF_ADMIN' ? 'Pasar a operación' : 'Hacer administrador'}
                         </button>
                       </form>
@@ -113,7 +113,7 @@ export default async function PanelUsuarios({ searchParams }: { searchParams: Pr
                     <form action={cambiarActivacion}>
                       <input type="hidden" name="id" value={u.id} />
                       <input type="hidden" name="activar" value={u.desactivadoEn ? 'si' : 'no'} />
-                      <button className="border-px border-line px-3 py-[6px] text-ink-2 hover:border-ink">
+                      <button className="rounded-full border-px border-line bg-white px-3 py-[6px] text-ink-2 hover:border-ink">
                         {u.desactivadoEn ? 'Reactivar' : 'Desactivar'}
                       </button>
                     </form>

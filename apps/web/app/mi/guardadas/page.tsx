@@ -32,7 +32,7 @@ export default async function MisGuardadas() {
       ) : (
         <ul className="mt-6">
           {guardadas.map(({ vacante: v }) => (
-            <li key={v.id} className="flex flex-wrap items-start justify-between gap-3 border-t-rule border-ink py-5">
+            <li key={v.id} className="flex flex-wrap items-start justify-between gap-3 border-t-px border-line py-5">
               <div>
                 {abiertas.has(v.id) ? (
                   <Link href={`/bolsa/${v.slug}`} className="text-h3 hover:text-purple">{v.puesto}</Link>
@@ -44,7 +44,7 @@ export default async function MisGuardadas() {
               </div>
               <form action={alternarGuardada}>
                 <input type="hidden" name="vacanteId" value={v.id} />
-                <button className="border-px border-line px-3 py-2 text-sm text-ink-2 hover:border-ink">Quitar</button>
+                <button className="rounded-full border-px border-line bg-white px-3 py-2 text-sm text-ink-2 hover:border-ink">Quitar</button>
               </form>
             </li>
           ))}

@@ -56,11 +56,11 @@ export default async function Entrar({
         </div>
 
         {/* En vez de decoración, lo que hay hoy del otro lado de la puerta. */}
-        <aside className="border-t-rule border-ink pt-6 lg:border-l-rule lg:border-t-0 lg:pl-7 lg:pt-0">
+        <aside className="border-t-px border-line pt-6 lg:border-l-px lg:border-line lg:border-t-0 lg:pl-7 lg:pt-0">
           <p className="text-h3">Mientras tanto, esto es lo que hay abierto</p>
 
           <dl className="mt-6">
-            <div className="border-t-rule border-ink py-4">
+            <div className="border-t-px border-line py-4">
               <dd className="cifra">{vacantes.length}</dd>
               <dt className="mt-1 text-ink-2">vacantes abiertas, todas con sueldo publicado</dt>
             </div>

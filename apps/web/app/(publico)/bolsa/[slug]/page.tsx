@@ -119,7 +119,7 @@ export default async function DetalleVacante({ params }: { params: Promise<{ slu
       <div className="mt-5 flex flex-wrap items-center gap-4">
         <Link
           href={`/bolsa?categoria=${vacante.category.slug}`}
-          className="bg-cat-tint px-2 py-1 text-label uppercase text-cat-dark transition hover:underline"
+          className="rounded-full bg-cat-tint px-3 py-1 text-label uppercase text-cat-dark transition hover:underline"
         >
           {vacante.category.corto}
         </Link>
@@ -146,7 +146,7 @@ export default async function DetalleVacante({ params }: { params: Promise<{ slu
       <div className="mt-7 grid gap-7 lg:grid-cols-[1.15fr_.85fr] lg:items-start">
         <div className="min-w-0">
           {/* El sueldo va primero y grande: es lo que nadie más publica. */}
-          <section className="border-y-rule border-ink py-6">
+          <section className="border-y-px border-line py-6">
             <p className="cifras text-metric">{formatearSueldo(vacante)}</p>
             {vacante.sueldoNeto && <p className="mt-1 text-ink-2">Neto: lo que recibes después de impuestos.</p>}
             {mercado.suficiente && (
@@ -162,7 +162,7 @@ export default async function DetalleVacante({ params }: { params: Promise<{ slu
           </section>
 
           <section className="mt-7">
-            <h2 className="text-h3 border-b-rule border-ink pb-2">Lo que declara esta vacante</h2>
+            <h2 className="text-h3 border-b-px border-line pb-2">Lo que declara esta vacante</h2>
             <dl className="mt-1">
               {declara.map(([termino, valor]) => (
                 <div key={termino} className="border-b-px border-line-soft py-3 sm:flex sm:gap-5">
@@ -174,7 +174,7 @@ export default async function DetalleVacante({ params }: { params: Promise<{ slu
           </section>
 
           <section className="mt-7">
-            <h2 className="text-h3 border-b-rule border-ink pb-2">Sobre el puesto</h2>
+            <h2 className="text-h3 border-b-px border-line pb-2">Sobre el puesto</h2>
             <p className="mt-4 max-w-[68ch] whitespace-pre-line text-ink-2">
               {vacante.descripcion}
             </p>
@@ -182,14 +182,14 @@ export default async function DetalleVacante({ params }: { params: Promise<{ slu
 
           {vacante.resultadosEsperados && (
             <section className="mt-7">
-              <h2 className="text-h3 border-b-rule border-ink pb-2">Qué se espera que logres</h2>
+              <h2 className="text-h3 border-b-px border-line pb-2">Qué se espera que logres</h2>
               <p className="mt-4 max-w-[68ch] whitespace-pre-line text-ink-2">{vacante.resultadosEsperados}</p>
             </section>
           )}
 
           {vacante.requisitos.length > 0 && (
             <section className="mt-7">
-              <h2 className="text-h3 border-b-rule border-ink pb-2">Requisitos indispensables</h2>
+              <h2 className="text-h3 border-b-px border-line pb-2">Requisitos indispensables</h2>
               <ul className="mt-4 list-disc pl-5 text-ink-2">
                 {vacante.requisitos.map((r) => (
                   <li key={r}>{r}</li>
@@ -199,10 +199,10 @@ export default async function DetalleVacante({ params }: { params: Promise<{ slu
           )}
 
           <section className="mt-7">
-            <h2 className="text-h3 border-b-rule border-ink pb-2">Qué necesitas saber</h2>
+            <h2 className="text-h3 border-b-px border-line pb-2">Qué necesitas saber</h2>
             <ul className="mt-4 flex flex-wrap gap-2">
               {vacante.conocimientos.map((c) => (
-                <li key={c} className="border-px border-line px-3 py-[6px] text-sm">
+                <li key={c} className="rounded-full border-px border-line bg-white px-3 py-[6px] text-sm">
                   {c}
                 </li>
               ))}
@@ -212,7 +212,7 @@ export default async function DetalleVacante({ params }: { params: Promise<{ slu
 
         <div className="lg:sticky lg:top-5">
           {vacante.instrucciones && (
-            <p className="mb-4 border-px border-line bg-off p-3 text-sm text-ink-2">
+            <p className="mb-4 rounded-tarjeta border-px border-line bg-off p-3 text-sm text-ink-2">
               <strong className="text-ink">Cómo postularte:</strong> {vacante.instrucciones}
             </p>
           )}

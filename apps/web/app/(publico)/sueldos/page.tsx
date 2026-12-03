@@ -37,13 +37,13 @@ export default async function Sueldos() {
       </p>
 
       {filas.length === 0 ? (
-        <p className="mt-7 border-t-rule border-ink pt-5 text-ink-2">
+        <p className="mt-7 border-t-px border-line pt-5 text-ink-2">
           Todavía no hay vacantes abiertas de donde sacar cifras.
         </p>
       ) : (
         <>
           <section className="mt-8">
-            <h2 className="label border-b-rule border-ink pb-2">Por categoría, al mes</h2>
+            <h2 className="label border-b-px border-line pb-2">Por categoría, al mes</h2>
 
             {conDatos.length === 0 ? (
               <p className="mt-5 text-ink-2">
@@ -95,13 +95,13 @@ export default async function Sueldos() {
 
           {sinDatos.length > 0 && (
             <section className="mt-7">
-              <h2 className="label border-b-rule border-ink pb-2">Todavía sin cifra</h2>
+              <h2 className="label border-b-px border-line pb-2">Todavía sin cifra</h2>
               <p className="mt-4 max-w-[62ch] text-ink-2">
                 {`Estas categorías tienen vacantes abiertas, pero menos de ${MUESTRA_MINIMA}. Preferimos no publicar un número que suene a dato y no lo sea.`}
               </p>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {sinDatos.map(({ categoria, resumen }) => (
-                  <li key={categoria.id} className="border-px border-line px-3 py-2 text-sm">
+                  <li key={categoria.id} className="rounded-full border-px border-line bg-white px-3 py-2 text-sm">
                     {categoria.corto}{' '}
                     <span className="text-neutral">
                       ({resumen.muestras} {resumen.muestras === 1 ? 'vacante' : 'vacantes'})
@@ -116,10 +116,10 @@ export default async function Sueldos() {
 
       {empresas.length > 0 && (
         <section className="mt-8">
-          <h2 className="label border-b-rule border-ink pb-2">Empresas que están contratando</h2>
+          <h2 className="label border-b-px border-line pb-2">Empresas que están contratando</h2>
           <ul className="mt-4 grid gap-x-5 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
             {empresas.map((e) => (
-              <li key={e.id} className="border-t-rule border-ink pt-3">
+              <li key={e.id} className="border-t-px border-line pt-3">
                 <Link href={`/empresa/${e.slug}`} className="text-h4 hover:text-purple">
                   {e.nombre}
                 </Link>
@@ -134,7 +134,7 @@ export default async function Sueldos() {
         </section>
       )}
 
-      <p className="mt-8 max-w-[62ch] border-t-rule border-ink pt-5 text-sm text-ink-2">
+      <p className="mt-8 max-w-[62ch] border-t-px border-line pt-5 text-sm text-ink-2">
         Sólo se cuentan vacantes abiertas y vigentes. Los sueldos por hora, por semana y
         quincenales se convierten a mensuales con la jornada máxima de ley para poder
         compararlos.

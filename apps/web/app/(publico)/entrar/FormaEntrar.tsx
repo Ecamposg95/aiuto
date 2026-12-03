@@ -14,7 +14,7 @@ export function FormaEntrar() {
   const llave = estado.intento ?? 0
 
   return (
-    <form action={accion} key={llave} className="mt-6 border-rule border-ink p-5">
+    <form action={accion} key={llave} className="mt-6 rounded-tarjeta border-px border-line bg-white p-5">
       <label className="block">
         <span className="label block">Correo</span>
         <input type="email" name="email" required autoComplete="username" className="campo mt-2" />

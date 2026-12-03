@@ -34,7 +34,7 @@ export default async function RegistroEmpresa() {
             <Link href="/entrar" className="text-purple underline">Entrar</Link>
           </p>
         </div>
-        <aside className="border-t-rule border-ink pt-6 lg:border-l-rule lg:border-t-0 lg:pl-7 lg:pt-0">
+        <aside className="border-t-px border-line pt-6 lg:border-l-px lg:border-line lg:border-t-0 lg:pl-7 lg:pt-0">
           <p className="text-h3">Cómo funciona</p>
           <ol className="mt-6">
             {COMO_FUNCIONA.map(([titulo, texto], i) => (

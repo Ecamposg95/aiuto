@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
@@ -27,14 +28,14 @@ export function Riel({
 
   return (
     <div className="riel flex h-full flex-col">
-      <div className="border-b-px border-purple-900 px-5 py-5">
-        <Link href={inicio} className="text-h3 font-bold tracking-tight text-white">
-          AIUTO
+      <div className="px-5 pb-4 pt-5">
+        <Link href={inicio} className="inline-block">
+          <Image src="/aiuto-lockup.png" alt="AIUTO" width={104} height={35} priority />
         </Link>
-        <p className="mt-1 text-sm text-line">{subtitulo}</p>
+        <p className="label mt-3 truncate">{subtitulo}</p>
       </div>
 
-      <nav className="flex-1 py-3" aria-label="Secciones del panel">
+      <nav className="flex flex-1 flex-col gap-[2px] pb-3" aria-label="Secciones del panel">
         {secciones.map((s) => {
           // La bandeja sólo está activa en su ruta exacta; las demás, también en
           // sus subrutas, para que editar una vacante siga marcando «Vacantes».
@@ -48,7 +49,7 @@ export function Riel({
             >
               <span>{s.etiqueta}</span>
               {s.pendientes ? (
-                <span className="cifras bg-purple px-2 py-[2px] text-sm font-semibold text-white">
+                <span className="pendientes">
                   {s.pendientes}
                 </span>
               ) : null}
@@ -57,8 +58,11 @@ export function Riel({
         })}
       </nav>
 
-      <div className="border-t-px border-purple-900 px-5 py-4">
-        <p className="text-sm text-white">{usuario}</p>
+      <div className="flex items-center gap-3 border-t-px border-line px-5 py-4">
+        <span className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-full bg-purple-100 text-[13px] font-semibold uppercase text-purple" aria-hidden>
+          {usuario.trim().charAt(0)}
+        </span>
+        <p className="truncate text-sm text-ink">{usuario}</p>
       </div>
     </div>
   )

@@ -99,12 +99,12 @@ export function FormaVacante({
       )}
 
       {falla('publicar') ? (
-        <p role="alert" className="border-rule border-operaciones bg-operaciones-tint p-4 text-sm">
+        <p role="alert" className="rounded-tarjeta border-px border-operaciones/40 bg-operaciones-tint p-4 text-sm">
           {falla('publicar')}
         </p>
       ) : (
         fallas.length > 0 && (
-          <p role="alert" className="border-rule border-operaciones bg-operaciones-tint p-4 text-sm">
+          <p role="alert" className="rounded-tarjeta border-px border-operaciones/40 bg-operaciones-tint p-4 text-sm">
             Faltan {fallas.length} {fallas.length === 1 ? 'dato' : 'datos'}. Están marcados abajo.
           </p>
         )
@@ -229,7 +229,7 @@ export function FormaVacante({
         </div>
       </Bloque>
 
-      <div className="mt-6 flex flex-wrap gap-4 border-t-rule border-ink pt-5">
+      <div className="mt-6 flex flex-wrap gap-4 border-t-px border-line pt-5">
         {editando ? (
           <button type="submit" className="btn" disabled={pendiente}>
             {pendiente ? 'Guardando…' : 'Guardar cambios'}
@@ -271,7 +271,7 @@ function Bloque({
 }) {
   return (
     <section className="mt-6">
-      <h2 className="label border-b-rule border-ink pb-2">{titulo}</h2>
+      <h2 className="label border-b-px border-line pb-2">{titulo}</h2>
       {nota && <p className="mt-3 text-sm text-ink-2">{nota}</p>}
       <div className="mt-4 grid gap-4">{children}</div>
     </section>

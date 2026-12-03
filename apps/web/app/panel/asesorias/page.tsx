@@ -46,7 +46,7 @@ export default async function PanelAsesorias() {
       </p>
 
       {solicitudes.length > 0 && (
-        <div className="mt-5 grid border-t-rule border-ink sm:grid-cols-3">
+        <div className="mt-5 grid gap-3 sm:grid-cols-3">
           <Dato numero={String(solicitudes.filter((s) => s.estado === 'NUEVA').length)} que="sin contactar" />
           <Dato numero={String(vendidas.length)} que="vendidas o en curso" />
           {/* Sólo las que vieron un precio: las nuevas ya no lo traen. */}
@@ -57,9 +57,9 @@ export default async function PanelAsesorias() {
       )}
 
       {solicitudes.length === 0 ? (
-        <p className="mt-6 border-t-rule border-ink pt-5 text-ink-2">Todavía no hay ninguna.</p>
+        <p className="mt-6 border-t-px border-line pt-5 text-ink-2">Todavía no hay ninguna.</p>
       ) : (
-        <ul className="mt-7 border-t-rule border-ink">
+        <ul className="mt-7 border-t-px border-line">
           {solicitudes.map((s) => (
             <li
               key={s.id}
@@ -99,7 +99,7 @@ export default async function PanelAsesorias() {
 
 function Dato({ numero, que }: { numero: string; que: string }) {
   return (
-    <div className="border-b-rule border-ink px-4 py-5 sm:border-r-px sm:border-r-line sm:last:border-r-0">
+    <div className="kpi block px-4 py-5">
       <span className="cifra">{numero}</span>
       <span className="mt-1 block text-sm text-ink-2">{que}</span>
     </div>

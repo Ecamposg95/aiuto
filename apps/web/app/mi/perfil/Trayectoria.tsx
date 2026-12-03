@@ -16,7 +16,7 @@ export async function Trayectoria({ perfilId }: { perfilId: string }) {
   return (
     <>
       <section className="mt-7">
-        <h2 className="text-h3 border-b-rule border-ink pb-2">Trayectoria</h2>
+        <h2 className="text-h3 border-b-px border-line pb-2">Trayectoria</h2>
         <p className="mt-3 text-sm text-ink-2">
           Enfocada en resultados: de tres a cinco logros por puesto, uno por renglón. «Bajé el tiempo de
           entrega de 5 a 3 días» dice más que «responsable de logística».
@@ -37,7 +37,7 @@ export async function Trayectoria({ perfilId }: { perfilId: string }) {
         </ul>
         <details className="mt-3">
           <summary className="cursor-pointer text-purple underline">Agregar un puesto</summary>
-          <form action={agregarExperiencia} className="mt-3 grid gap-3 border-px border-line p-4">
+          <form action={agregarExperiencia} className="mt-3 grid gap-3 rounded-tarjeta border-px border-line p-4">
             <div className="grid gap-3 sm:grid-cols-2">
               <Entrada etiqueta="Puesto" nombre="puesto" requerido />
               <Entrada etiqueta="Empresa" nombre="empresa" requerido />
@@ -54,7 +54,7 @@ export async function Trayectoria({ perfilId }: { perfilId: string }) {
       </section>
 
       <section className="mt-8">
-        <h2 className="text-h3 border-b-rule border-ink pb-2">Formación</h2>
+        <h2 className="text-h3 border-b-px border-line pb-2">Formación</h2>
         <ul className="mt-3">
           {formaciones.map((f) => (
             <li key={f.id} className="flex items-start justify-between gap-3 border-b-px border-line py-3">
@@ -65,7 +65,7 @@ export async function Trayectoria({ perfilId }: { perfilId: string }) {
         </ul>
         <details className="mt-3">
           <summary className="cursor-pointer text-purple underline">Agregar estudios</summary>
-          <form action={agregarFormacion} className="mt-3 grid gap-3 border-px border-line p-4 sm:grid-cols-3">
+          <form action={agregarFormacion} className="mt-3 grid gap-3 rounded-tarjeta border-px border-line p-4 sm:grid-cols-3">
             <Entrada etiqueta="Título" nombre="titulo" requerido />
             <Entrada etiqueta="Institución" nombre="institucion" requerido />
             <Entrada etiqueta="Año" nombre="anio" tipo="number" />
@@ -75,7 +75,7 @@ export async function Trayectoria({ perfilId }: { perfilId: string }) {
       </section>
 
       <section className="mt-8">
-        <h2 className="text-h3 border-b-rule border-ink pb-2">Evidencias de tu trabajo</h2>
+        <h2 className="text-h3 border-b-px border-line pb-2">Evidencias de tu trabajo</h2>
         <p className="mt-3 text-sm text-ink-2">
           Proyectos, tableros, aplicaciones, repositorios o diseños. Para perfiles técnicos pesa más que
           cualquier descripción.
@@ -90,7 +90,7 @@ export async function Trayectoria({ perfilId }: { perfilId: string }) {
         </ul>
         <details className="mt-3">
           <summary className="cursor-pointer text-purple underline">Agregar una evidencia</summary>
-          <form action={agregarEvidencia} className="mt-3 grid gap-3 border-px border-line p-4 sm:grid-cols-2">
+          <form action={agregarEvidencia} className="mt-3 grid gap-3 rounded-tarjeta border-px border-line p-4 sm:grid-cols-2">
             <Entrada etiqueta="Qué es" nombre="titulo" requerido ejemplo="Tablero de ventas en Power BI" />
             <Entrada etiqueta="Liga" nombre="url" tipo="url" requerido ejemplo="https://" />
             <button className="btn-secundario w-fit px-4 py-2 text-sm">Agregar</button>

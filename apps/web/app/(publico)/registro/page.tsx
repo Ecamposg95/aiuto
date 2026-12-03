@@ -52,11 +52,11 @@ export default async function Registro() {
           </p>
         </div>
 
-        <aside className="border-t-rule border-ink pt-6 lg:border-l-rule lg:border-t-0 lg:pl-7 lg:pt-0">
+        <aside className="border-t-px border-line pt-6 lg:border-l-px lg:border-line lg:border-t-0 lg:pl-7 lg:pt-0">
           <p className="text-h3">Para qué te sirve</p>
           <dl className="mt-6">
             {SIRVE_PARA.map(([que, detalle]) => (
-              <div key={que} className="border-t-px border-line py-4 first:border-t-rule first:border-ink">
+              <div key={que} className="border-t-px border-line py-4 ">
                 <dt className="text-h4">{que}</dt>
                 <dd className="mt-1 max-w-[46ch] text-ink-2">{detalle}</dd>
               </div>

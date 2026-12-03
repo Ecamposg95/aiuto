@@ -46,7 +46,7 @@ export function FormaContacto({
 
   if (listo) {
     return (
-      <div className="border-rule border-ink bg-off p-5">
+      <div className="rounded-tarjeta border-px border-line bg-off p-5">
         <h2 className="text-h3">Recibimos tu mensaje.</h2>
         <p className="mt-3 text-ink-2">
           Alguien del equipo lo va a leer y te contesta. No se pierde: queda registrado con
@@ -57,7 +57,7 @@ export function FormaContacto({
   }
 
   return (
-    <form onSubmit={enviar} noValidate className="border-rule border-ink p-5">
+    <form onSubmit={enviar} noValidate className="rounded-tarjeta border-px border-line bg-white p-5">
       <label className="block">
         <span className="label block">¿Qué necesitas?</span>
         <select name="tipo" defaultValue="CATEGORIA" className="campo mt-2">

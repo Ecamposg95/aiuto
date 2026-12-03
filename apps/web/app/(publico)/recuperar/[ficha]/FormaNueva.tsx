@@ -9,7 +9,7 @@ export function FormaNueva({ ficha }: { ficha: string }) {
   const [estado, accion, pendiente] = useActionState(ponerNueva, inicial)
 
   return (
-    <form action={accion} key={estado.intento ?? 0} className="mt-6 border-rule border-ink p-5">
+    <form action={accion} key={estado.intento ?? 0} className="mt-6 rounded-tarjeta border-px border-line bg-white p-5">
       <input type="hidden" name="ficha" value={ficha} />
       <label className="block">
         <span className="label block">Contraseña nueva</span>

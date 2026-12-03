@@ -70,13 +70,13 @@ export function DetallePostulacion({ p, raiz }: { p: PostulacionDetalle; raiz: '
 
       {p.mensaje && (
         <section className="mt-6">
-          <h2 className="label border-b-rule border-ink pb-2">Lo que escribió al postularse</h2>
+          <h2 className="label border-b-px border-line pb-2">Lo que escribió al postularse</h2>
           <p className="mt-3 max-w-[68ch] whitespace-pre-line">{p.mensaje}</p>
         </section>
       )}
 
       {perfil && !autorizo && (
-        <p className="mt-6 border-px border-line bg-off p-3 text-sm text-ink-2">
+        <p className="mt-6 rounded-tarjeta border-px border-line bg-off p-3 text-sm text-ink-2">
           Esta persona no ha autorizado que las empresas vean su perfil completo. Ves lo que mandó con su postulación.
         </p>
       )}
@@ -85,23 +85,23 @@ export function DetallePostulacion({ p, raiz }: { p: PostulacionDetalle; raiz: '
         <>
           {perfil.resumen && (
             <section className="mt-6">
-              <h2 className="label border-b-rule border-ink pb-2">Resumen</h2>
+              <h2 className="label border-b-px border-line pb-2">Resumen</h2>
               <p className="mt-3 max-w-[68ch] whitespace-pre-line">{perfil.resumen}</p>
             </section>
           )}
           {perfil.habilidades.length > 0 && (
             <section className="mt-6">
-              <h2 className="label border-b-rule border-ink pb-2">Competencias</h2>
+              <h2 className="label border-b-px border-line pb-2">Competencias</h2>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {perfil.habilidades.map((h) => (
-                  <li key={h} className="border-px border-line px-2 py-1 text-sm">{h}</li>
+                  <li key={h} className="rounded-full border-px border-line bg-white px-2 py-1 text-sm">{h}</li>
                 ))}
               </ul>
             </section>
           )}
           {perfil.experiencias.length > 0 && (
             <section className="mt-6">
-              <h2 className="label border-b-rule border-ink pb-2">Trayectoria</h2>
+              <h2 className="label border-b-px border-line pb-2">Trayectoria</h2>
               <ul className="mt-3 grid gap-4">
                 {perfil.experiencias.map((e) => (
                   <li key={e.id}>
@@ -122,7 +122,7 @@ export function DetallePostulacion({ p, raiz }: { p: PostulacionDetalle; raiz: '
           )}
           {perfil.formaciones.length > 0 && (
             <section className="mt-6">
-              <h2 className="label border-b-rule border-ink pb-2">Formación</h2>
+              <h2 className="label border-b-px border-line pb-2">Formación</h2>
               <ul className="mt-3 grid gap-2">
                 {perfil.formaciones.map((f) => (
                   <li key={f.id}>
@@ -134,7 +134,7 @@ export function DetallePostulacion({ p, raiz }: { p: PostulacionDetalle; raiz: '
           )}
           {(perfil.evidencias.length > 0 || portafolio) && (
             <section className="mt-6">
-              <h2 className="label border-b-rule border-ink pb-2">Evidencias</h2>
+              <h2 className="label border-b-px border-line pb-2">Evidencias</h2>
               <ul className="mt-3 grid gap-2">
                 {portafolio && (
                   <li>
@@ -154,7 +154,7 @@ export function DetallePostulacion({ p, raiz }: { p: PostulacionDetalle; raiz: '
 
       {!final && (
         <section className="mt-8">
-          <h2 className="label border-b-rule border-ink pb-2">Seguimiento</h2>
+          <h2 className="label border-b-px border-line pb-2">Seguimiento</h2>
           <p className="mt-3 text-sm text-ink-2">Cada cambio le llega a la persona.</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {transicionesDesde(p.estado).map((destino) => (
@@ -167,7 +167,7 @@ export function DetallePostulacion({ p, raiz }: { p: PostulacionDetalle; raiz: '
             {!p.contactadaEn && (
               <form action={registrarContacto}>
                 <input type="hidden" name="postulacionId" value={p.id} />
-                <button className="border-px border-line px-3 py-2 text-sm text-ink-2 transition hover:border-ink">
+                <button className="rounded-full border-px border-line bg-white px-3 py-2 text-sm text-ink-2 transition hover:border-ink">
                   Ya la contacté por otra vía
                 </button>
               </form>

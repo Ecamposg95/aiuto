@@ -38,7 +38,7 @@ export function FormaPostulacion({ vacanteSlug }: { vacanteSlug: string }) {
 
   if (token) {
     return (
-      <div className="border-rule border-ink bg-off p-5">
+      <div className="rounded-tarjeta border-px border-line bg-off p-5">
         <h3 className="text-h3">Listo, ya quedó tu postulación.</h3>
         <p className="mt-3 text-ink-2">
           Aquí vas a poder ver en qué va, sin tener que preguntar. Guarda esta liga.
@@ -51,7 +51,7 @@ export function FormaPostulacion({ vacanteSlug }: { vacanteSlug: string }) {
   }
 
   return (
-    <form onSubmit={enviar} noValidate className="border-rule border-ink p-5">
+    <form onSubmit={enviar} noValidate className="rounded-tarjeta border-px border-line bg-white p-5">
       <h3 className="text-h3">Postularme</h3>
       <p className="mt-2 text-sm text-ink-2">
         No necesitas cuenta. Con tu correo te avisamos en qué va.

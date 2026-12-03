@@ -9,7 +9,7 @@ export function AvisoVerificar({ correo }: { correo: string }) {
   const [estado, accion, pendiente] = useActionState(reenviarVerificacion, inicial)
 
   return (
-    <div className="mb-8 border-rule border-purple p-5">
+    <div className="mb-8 rounded-tarjeta border-px border-purple-300 bg-purple-100/40 p-5">
       <p className="text-h3">Confirma tu correo</p>
       <p className="mt-2 max-w-[58ch] text-ink-2">
         Te mandamos una liga a {correo}. Al confirmarlo verás aquí las postulaciones que hayas hecho con él.

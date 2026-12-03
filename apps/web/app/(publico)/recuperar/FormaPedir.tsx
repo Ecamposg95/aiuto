@@ -13,14 +13,14 @@ export function FormaPedir() {
 
   if (estado.enviado) {
     return (
-      <p role="status" className="mt-6 border-rule border-ink p-5">
+      <p role="status" className="mt-6 rounded-tarjeta border-px border-line bg-white p-5">
         {MENSAJE}
       </p>
     )
   }
 
   return (
-    <form action={accion} className="mt-6 border-rule border-ink p-5">
+    <form action={accion} className="mt-6 rounded-tarjeta border-px border-line bg-white p-5">
       <label className="block">
         <span className="label block">Correo de tu cuenta</span>
         <input type="email" name="correo" required autoComplete="email" className="campo mt-2" />

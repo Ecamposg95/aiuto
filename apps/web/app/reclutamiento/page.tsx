@@ -57,18 +57,18 @@ export default async function EmpresaResumen() {
         medio de cada mensaje.
       </p>
 
-      <dl className="mt-7 grid gap-6 sm:grid-cols-3">
-        <div className="border-t-rule border-ink pt-4">
+      <dl className="mt-7 grid gap-3 sm:grid-cols-3">
+        <div className="kpi px-4 py-4">
           <dd className="cifra">{abiertas}</dd>
           <dt className="mt-1 text-ink-2">
             {licencia ? `de ${licencia.vacantesActivas} vacantes abiertas que permite tu licencia` : 'vacantes abiertas'}
           </dt>
         </div>
-        <div className="border-t-rule border-ink pt-4">
+        <div className="kpi px-4 py-4">
           <dd className="cifra">{sinRevisar}</dd>
           <dt className="mt-1 text-ink-2">postulaciones sin revisar</dt>
         </div>
-        <div className="border-t-rule border-ink pt-4">
+        <div className="kpi px-4 py-4">
           <dd className="cifra">{sinContacto}</dd>
           <dt className="mt-1 text-ink-2">vacantes con candidatos a los que nadie ha escrito</dt>
         </div>
@@ -79,7 +79,7 @@ export default async function EmpresaResumen() {
           Licencia activa{licencia.terminaEn ? ` hasta el ${fecha.format(licencia.terminaEn)}` : ''}.
         </p>
       ) : (
-        <p className="mt-6 border-rule border-operaciones bg-operaciones-tint p-4">
+        <p className="mt-6 rounded-tarjeta border-px border-operaciones/40 bg-operaciones-tint p-4">
           Tu empresa no tiene una licencia vigente: puedes preparar vacantes como borrador, pero no
           publicarlas. Escríbenos para activarla.
         </p>

@@ -26,7 +26,7 @@ export function ListaPostulaciones({ postulaciones, raiz }: { postulaciones: Con
   const fecha = new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'short' })
 
   if (postulaciones.length === 0) {
-    return <p className="mt-6 border-t-rule border-ink pt-5 text-ink-2">Todavía no hay ninguna.</p>
+    return <p className="mt-6 border-t-px border-line pt-5 text-ink-2">Todavía no hay ninguna.</p>
   }
   return (
     <>
@@ -59,7 +59,7 @@ function Grupo({
 }) {
   return (
     <section className="mt-7">
-      <div className="flex items-baseline gap-3 border-b-rule border-ink pb-2">
+      <div className="flex items-baseline gap-3 border-b-px border-line pb-2">
         <h2 className="text-h3">{titulo}</h2>
         <span className="cifras text-sm text-neutral">{cuenta}</span>
       </div>
@@ -116,7 +116,7 @@ function Renglon({ p, fecha, raiz }: { p: ConVacante; fecha: Intl.DateTimeFormat
         </div>
 
         {!final && (
-          <div className="flex shrink-0 flex-wrap gap-2">
+          <div className="flex min-w-0 flex-wrap sm:shrink-0 gap-2">
             {transicionesDesde(p.estado).map((destino) => (
               <form key={destino} action={cambiarEstadoPostulacion}>
                 <input type="hidden" name="id" value={p.id} />
@@ -124,7 +124,7 @@ function Renglon({ p, fecha, raiz }: { p: ConVacante; fecha: Intl.DateTimeFormat
                 <button
                   className={`px-3 py-2 text-sm transition ${
                     destino === 'RECHAZADA' || destino === 'VACANTE_CUBIERTA'
-                      ? 'border-px border-line text-ink-2 hover:border-ink'
+                      ? 'rounded-full border-px border-line bg-white text-ink-2 hover:border-ink'
                       : 'btn-secundario'
                   }`}
                 >

@@ -37,7 +37,7 @@ export default async function PanelEmpresas() {
       </p>
 
       <section className="mt-7">
-        <h2 className="text-h3 border-b-rule border-ink pb-2">Con cuenta <span className="cifras text-sm text-neutral">{conCuenta.length}</span></h2>
+        <h2 className="text-h3 border-b-px border-line pb-2">Con cuenta <span className="cifras text-sm text-neutral">{conCuenta.length}</span></h2>
         {conCuenta.length === 0 && <p className="mt-4 text-ink-2">Ninguna empresa se ha registrado todavía.</p>}
         <ul>
           {conCuenta.map((e) => {
@@ -76,7 +76,7 @@ export default async function PanelEmpresas() {
                   {vigente && (
                     <form action={suspenderLicencia}>
                       <input type="hidden" name="companyId" value={e.id} />
-                      <button className="border-px border-line px-3 py-2 text-sm text-ink-2 hover:border-ink">Quitar licencia</button>
+                      <button className="rounded-full border-px border-line bg-white px-3 py-2 text-sm text-ink-2 hover:border-ink">Quitar licencia</button>
                     </form>
                   )}
                 </div>
@@ -106,7 +106,7 @@ export default async function PanelEmpresas() {
       </section>
 
       <section className="mt-8">
-        <h2 className="text-h3 border-b-rule border-ink pb-2">Sin cuenta <span className="cifras text-sm text-neutral">{sinCuenta.length}</span></h2>
+        <h2 className="text-h3 border-b-px border-line pb-2">Sin cuenta <span className="cifras text-sm text-neutral">{sinCuenta.length}</span></h2>
         <p className="mt-3 text-sm text-ink-2">Las da de alta el equipo al capturar sus vacantes.</p>
         <ul className="mt-2">
           {sinCuenta.map((e) => (
@@ -125,7 +125,7 @@ function Boton({ id, estado, texto, principal }: { id: string; estado: string; t
     <form action={cambiarEstadoEmpresa}>
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="estado" value={estado} />
-      <button className={principal ? 'btn px-4 py-2 text-sm' : 'border-px border-line px-3 py-2 text-sm text-ink-2 hover:border-ink'}>
+      <button className={principal ? 'btn px-4 py-2 text-sm' : 'rounded-full border-px border-line bg-white px-3 py-2 text-sm text-ink-2 hover:border-ink'}>
         {texto}
       </button>
     </form>

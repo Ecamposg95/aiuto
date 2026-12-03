@@ -39,7 +39,7 @@ export function FormaAsesoria({ niveles }: { niveles: Nivel[] }) {
 
   if (listo) {
     return (
-      <div className="border-rule border-ink bg-off p-5">
+      <div className="rounded-tarjeta border-px border-line bg-off p-5">
         <h2 className="text-h3">Recibimos tu solicitud.</h2>
         <p className="mt-3 text-ink-2">
           La dirección de AIUTO se pone en contacto contigo para acordar cómo empezamos. No se
@@ -60,7 +60,7 @@ export function FormaAsesoria({ niveles }: { niveles: Nivel[] }) {
           {niveles.map((n) => (
             <label
               key={n.nivel}
-              className={`cursor-pointer border-rule p-4 transition ${
+              className={`cursor-pointer rounded-tarjeta border-px p-4 transition ${
                 elegido === n.nivel ? 'border-purple bg-purple-100' : 'border-line hover:border-ink'
               }`}
             >
@@ -79,7 +79,7 @@ export function FormaAsesoria({ niveles }: { niveles: Nivel[] }) {
       </fieldset>
 
       {elegido && (
-        <form onSubmit={enviar} noValidate className="mt-6 border-rule border-ink p-5">
+        <form onSubmit={enviar} noValidate className="mt-6 rounded-tarjeta border-px border-line bg-white p-5">
           <p className="text-h4">Solicitar la asesoría</p>
           <p className="mt-2 text-sm text-ink-2">
             Déjanos tus datos y te contactamos para platicar tu caso. Este formulario no cobra
