@@ -204,6 +204,13 @@
     mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 75%);
   }
 
+  /* La misma retícula en tinta, para portadas en blanco. */
+  .reticula--tinta {
+    background-image:
+      linear-gradient(rgba(16, 13, 22, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(16, 13, 22, 0.05) 1px, transparent 1px);
+  }
+
   /* Grano de película para que el degradado no se vea plano. */
   .grano {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");

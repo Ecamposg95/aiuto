@@ -7,7 +7,7 @@ import { IconoVertical } from '@/components/IconoVertical'
 /**
  * Portada. Sigue siendo el distribuidor de las tres vertientes con el mismo
  * peso (máster prompt §4), con el tono de una startup de talento: portada y
- * cierre en noche (estilo Atlas Horizon), todo lo de en medio claro (§3).
+ * cierre en blanco con la luz del isotipo (estilo Atlas Horizon, en claro), como todo el sitio (§3).
  *
  * Nada de cifras de tracción ni precios: lo que se promete aquí es lo que la
  * plataforma ya hace.
@@ -79,15 +79,14 @@ const PASOS = [
 function Aurora() {
   return (
     <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
-      <div className="reticula absolute inset-0" />
-      <div className="aurora absolute -right-[10%] -top-[20%] h-[70vmax] w-[70vmax] rounded-full opacity-60 blur-[110px]"
+      <div className="reticula reticula--tinta absolute inset-0" />
+      <div className="aurora absolute -right-[10%] -top-[20%] h-[70vmax] w-[70vmax] rounded-full opacity-[.16] blur-[110px]"
         style={{ background: 'radial-gradient(circle at 30% 30%, #c20e59 0%, #572967 35%, transparent 65%)' }} />
-      <div className="aurora absolute -bottom-[30%] -left-[15%] h-[60vmax] w-[60vmax] rounded-full opacity-45 blur-[120px] [animation-delay:-9s]"
+      <div className="aurora absolute -bottom-[30%] -left-[15%] h-[60vmax] w-[60vmax] rounded-full opacity-[.2] blur-[120px] [animation-delay:-9s]"
         style={{ background: 'radial-gradient(circle at 60% 40%, #66a2ba 0%, #7cb39a 30%, transparent 62%)' }} />
-      <div className="absolute right-[18%] top-[30%] h-[28vmax] w-[28vmax] rounded-full opacity-35 blur-[90px]"
+      <div className="absolute right-[18%] top-[30%] h-[28vmax] w-[28vmax] rounded-full opacity-[.14] blur-[90px]"
         style={{ background: 'radial-gradient(circle, #e8b230 0%, #cd5d22 40%, transparent 70%)' }} />
-      <div className="grano absolute inset-0" />
-      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-line to-transparent" />
     </div>
   )
 }
@@ -160,25 +159,25 @@ export default function Inicio() {
   return (
     <>
       {/* ------------------------------------------------------------ portada */}
-      <section className="noche">
+      <section className="relative isolate overflow-hidden bg-white">
         <Aurora />
         <div className="wrap grid items-center gap-7 pb-7 pt-8 lg:grid-cols-[1.25fr_.75fr] lg:pb-8 lg:pt-[120px]">
           <div>
             <p className="antetitulo flex items-center gap-3">
-              <span className="h-px w-6 bg-white/40" aria-hidden />
+              <span className="h-px w-6 bg-ink/30" aria-hidden />
               Ecosistema AIUTO
             </p>
             <h1 className="mt-5 max-w-[15ch] text-hero">
               El ecosistema que <span className="texto-espectro font-normal">conecta</span> necesidades con soluciones
             </h1>
-            <p className="mt-5 max-w-[52ch] text-lead">
+            <p className="mt-5 max-w-[52ch] text-lead text-ink-2">
               Empresas que resuelven más rápido, talento que encuentra su lugar y profesionales que
               compiten mejor. La tecnología acelera; el criterio humano acierta.
             </p>
           </div>
           <div className="relative mx-auto hidden w-full max-w-[380px] lg:block" aria-hidden>
-            <div className="absolute inset-[12%] rounded-full bg-white/10 blur-[70px]" />
-            <Image src="/aiuto-isotipo.png" alt="" width={520} height={520} priority className="flotar relative drop-shadow-[0_0_60px_rgba(194,14,89,.35)]" />
+            <div className="absolute inset-[12%] rounded-full bg-purple-100 blur-[70px]" />
+            <Image src="/aiuto-isotipo.png" alt="" width={520} height={520} priority className="flotar relative drop-shadow-[0_20px_50px_rgba(87,41,103,.18)]" />
           </div>
         </div>
 
@@ -186,15 +185,15 @@ export default function Inicio() {
           <ul className="grid gap-4 md:grid-cols-3">
             {VERTIENTES.map((v) => (
               <li key={v.ruta}>
-                <Link href={v.ruta} className="vidrio group flex h-full flex-col p-5 transition hover:border-white/30 hover:bg-white/[.08]">
+                <Link href={v.ruta} className="group flex h-full flex-col rounded-[20px] border-px border-line bg-white/80 p-5 shadow-tarjeta backdrop-blur-xl transition hover:-translate-y-[2px] hover:border-field hover:shadow-flota">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[12px] text-white/45">{v.num}</span>
+                    <span className="font-mono text-[12px] text-neutral">{v.num}</span>
                     <span className="h-[8px] w-[8px] rounded-full" style={{ backgroundColor: v.color, boxShadow: `0 0 16px ${v.color}` }} />
                   </div>
-                  <p className="mt-6 text-[12px] uppercase tracking-[.18em] text-white/50">{v.para}</p>
-                  <h2 className="mt-1 text-h3 font-medium text-white">{v.titulo}</h2>
-                  <p className="mt-2 flex-1 text-sm">{v.texto}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-white">
+                  <p className="mt-6 text-[12px] uppercase tracking-[.18em] text-neutral">{v.para}</p>
+                  <h2 className="mt-1 text-h3 font-medium text-ink">{v.titulo}</h2>
+                  <p className="mt-2 flex-1 text-sm text-ink-2">{v.texto}</p>
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-purple">
                     {v.accion}
                     <span className="transition group-hover:translate-x-1" aria-hidden>→</span>
                   </span>
@@ -278,19 +277,19 @@ export default function Inicio() {
       </section>
 
       {/* ------------------------------------------------------------ cierre */}
-      <section className="noche">
+      <section className="relative isolate overflow-hidden bg-white">
         <Aurora />
         <div className="wrap py-8 text-center lg:py-[120px]">
           <p className="antetitulo">Tu siguiente movimiento</p>
           <h2 className="mx-auto mt-4 max-w-[18ch] text-seccion">
             Las mejores decisiones empiezan con la <span className="texto-espectro">conexión correcta</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-[50ch] text-lead">
+          <p className="mx-auto mt-4 max-w-[50ch] text-lead text-ink-2">
             Cuéntanos qué quieres resolver o descubre las vacantes abiertas. Una persona de AIUTO te acompaña.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link href="/contacto" className="cta cta--luz">Contarnos tu necesidad <span aria-hidden>↗</span></Link>
-            <Link href="/bolsa" className="cta cta--vidrio">Explorar vacantes</Link>
+            <Link href="/contacto" className="cta cta--tinta">Contarnos tu necesidad <span aria-hidden>↗</span></Link>
+            <Link href="/bolsa" className="cta cta--contorno">Explorar vacantes</Link>
           </div>
         </div>
       </section>
