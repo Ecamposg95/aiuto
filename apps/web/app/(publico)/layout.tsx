@@ -23,7 +23,7 @@ export default async function LayoutPublico({ children }: { children: React.Reac
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="border-b-px border-line bg-white">
+      <header className="sticky top-0 z-40 border-b-px border-line/70 bg-white/85 backdrop-blur-xl">
         <div className="wrap flex items-center justify-between gap-4 py-3">
           <Link href="/" aria-label="AIUTO, inicio" className="shrink-0">
             <Image src="/aiuto-lockup.png" alt="AIUTO" width={136} height={46} priority />
@@ -56,7 +56,7 @@ export default async function LayoutPublico({ children }: { children: React.Reac
             <Link href="/bolsa" className="hover:text-purple">Bolsa de Trabajo</Link>
             <Link href="/empleabilidad" className="hover:text-purple">Empleabilidad</Link>
             <Link href="/contacto" className="hover:text-purple">Contacto</Link>
-            <Link href={cuenta.ruta} className="btn-secundario px-3 py-[6px] text-sm">
+            <Link href={cuenta.ruta} className="cta cta--tinta px-5 py-2 text-sm">
               {cuenta.texto}
             </Link>
           </nav>
@@ -96,7 +96,7 @@ export default async function LayoutPublico({ children }: { children: React.Reac
 
       <main className="flex-1">{children}</main>
 
-      <footer className="mt-7 border-t-px border-line bg-off">
+      <footer className="border-t-px border-line bg-off">
         <div className="wrap grid gap-8 py-8 text-sm sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <Image src="/aiuto-lockup.png" alt="AIUTO" width={110} height={37} />

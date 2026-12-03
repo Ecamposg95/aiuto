@@ -21,6 +21,9 @@ const config: Config = {
       current: 'currentColor',
       white: '#ffffff',
       off: '#f8f7f7',
+      // La noche de las portadas (tomada de Atlas Horizon): negro con un dejo
+      // de morado AIUTO, para que la luz multicolor del isotipo resalte.
+      noche: { DEFAULT: '#07060a', 2: '#100d16', 3: '#1a1622', linea: 'rgba(255,255,255,.12)' },
       ink: { DEFAULT: '#201e1d', 2: '#57534f' },
       neutral: '#6b6866',
       line: { DEFAULT: '#d6d3d1', soft: '#ecebea' },
@@ -75,6 +78,9 @@ const config: Config = {
       mono: ['ui-monospace', 'Menlo', 'Consolas', 'monospace'],
     },
     fontSize: {
+      // Portada: grande, ligera y apretada, al estilo Atlas Horizon.
+      hero: ['clamp(2.6rem, 6.4vw, 5.6rem)', { lineHeight: '1', fontWeight: '300', letterSpacing: '-.045em' }],
+      seccion: ['clamp(2rem, 4vw, 3.4rem)', { lineHeight: '1.04', fontWeight: '300', letterSpacing: '-.04em' }],
       display: ['56px', { lineHeight: '1.04', fontWeight: '700', letterSpacing: '-.03em' }],
       h1: ['48px', { lineHeight: '1.06', fontWeight: '700', letterSpacing: '-.03em' }],
       h2: ['30px', { lineHeight: '1.15', fontWeight: '700', letterSpacing: '-.025em' }],
@@ -90,6 +96,9 @@ const config: Config = {
     boxShadow: {
       md: '0 3px 16px rgba(32,30,29,.10)',
       lg: '0 6px 26px rgba(32,30,29,.20)',
+      // Tarjeta que flota (Cortex): para la vista de producto y el hover de KPI.
+      flota: '0 24px 60px -20px rgba(16,13,22,.35)',
+      tarjeta: '0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04)',
       none: 'none',
     },
     extend: {

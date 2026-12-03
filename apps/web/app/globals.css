@@ -137,4 +137,108 @@
   .tarjeta {
     @apply rounded-tarjeta border-px border-line bg-white p-5;
   }
+
+  /* ---------------------------------------------------------- base Atlas
+     Piezas traídas del sistema de Atlas Tech (Cortex para la plataforma,
+     Horizon para las portadas), con la paleta de AIUTO. */
+
+  /* Cifra de tablero que se levanta al pasar (KPI card de Cortex). */
+  .kpi {
+    @apply rounded-tarjeta border-px border-line bg-white p-4 transition;
+  }
+  .kpi:hover {
+    @apply border-field shadow-tarjeta;
+  }
+
+  /* Insignia de estado en píldora, con punto. Más legible que una caja
+     rellena y no compite con los botones. */
+  .insignia {
+    @apply inline-flex items-center gap-2 whitespace-nowrap rounded-full border-px px-3 py-[3px]
+           font-mono text-[11px] font-semibold uppercase tracking-[.06em];
+  }
+  .insignia::before {
+    content: '';
+    @apply h-[6px] w-[6px] rounded-full bg-current;
+  }
+  .insignia--activa { @apply border-capital-humano/30 bg-capital-humano-tint text-capital-humano-dark; }
+  .insignia--espera { @apply border-purple-300 bg-purple-100 text-purple-700; }
+  .insignia--riesgo { @apply border-finanzas/30 bg-finanzas-tint text-finanzas-dark; }
+  .insignia--cerrada { @apply border-line bg-off text-neutral; }
+  .insignia--viva::before { animation: latido 1.6s ease-in-out infinite; }
+
+  /* Etiqueta de sección: mayúsculas espaciadas (eyebrow de Horizon). */
+  .antetitulo {
+    @apply text-[12px] font-medium uppercase tracking-[.22em] text-neutral;
+  }
+
+  /* Botón de portada: píldora. El primario es tinta; el secundario, contorno. */
+  .cta {
+    @apply inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-full border-px
+           px-6 py-[14px] text-[15px] font-medium transition;
+  }
+  .cta--tinta { @apply border-ink bg-ink text-white hover:border-purple hover:bg-purple; }
+  .cta--contorno { @apply border-line bg-white text-ink hover:border-ink; }
+  .cta--luz { @apply border-white bg-white text-noche hover:border-purple-100 hover:bg-purple-100; }
+  .cta--vidrio { @apply border-white/20 bg-white/[.04] text-white hover:border-white/50 hover:bg-white/10; }
+
+  /* ---------------------------------------------------------- noche
+     Secciones oscuras de las portadas. Solo hero y cierre: el sitio sigue
+     siendo predominantemente claro (máster prompt §3). */
+  .noche {
+    @apply relative isolate overflow-hidden bg-noche text-white;
+  }
+  .noche p { @apply text-white/70; }
+  .noche .antetitulo { @apply text-white/55; }
+
+  /* Vidrio sobre la noche. */
+  .vidrio {
+    @apply rounded-[20px] border-px border-white/[.12] bg-white/[.045] backdrop-blur-xl;
+  }
+
+  /* Retícula tenue: el "plano" del ecosistema, se desvanece hacia abajo. */
+  .reticula {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 75%);
+  }
+
+  /* Grano de película para que el degradado no se vea plano. */
+  .grano {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+  }
+
+  /* Texto con la luz del isotipo: los siete colores en un solo trazo. */
+  .texto-espectro {
+    background: linear-gradient(100deg, #7cb39a 0%, #66a2ba 22%, #9b6bb0 44%, #c20e59 64%, #cd5d22 82%, #e8b230 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@keyframes latido {
+  0% { box-shadow: 0 0 0 0 currentColor; }
+  70% { box-shadow: 0 0 0 5px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@keyframes deriva {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(2%, -3%, 0) scale(1.06); }
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.aurora { animation: deriva 18s ease-in-out infinite; }
+.flotar { animation: flotar 7s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora, .flotar, .insignia--viva::before { animation: none; }
 }
