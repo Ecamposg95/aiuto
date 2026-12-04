@@ -5,7 +5,7 @@ import { avisarVacanteCerrada } from '@/lib/avisos'
 export const dynamic = 'force-dynamic'
 
 /**
- * Cierra las vacantes que pasaron de los 60 días y avisa a quienes postularon.
+ * Cierra las vacantes que pasaron su vigencia (30 días, 60 si se ampliaron) y avisa a quienes postularon.
  *
  * La llama una tarea programada. Es idempotente: correrla de más no hace daño.
  * Se protege con un secreto compartido porque es una ruta pública que escribe.

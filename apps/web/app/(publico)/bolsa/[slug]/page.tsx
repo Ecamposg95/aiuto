@@ -210,7 +210,7 @@ export default async function DetalleVacante({ params }: { params: Promise<{ slu
           </section>
         </div>
 
-        <div className="lg:sticky lg:top-5">
+        <div className="lg:sticky lg:top-[96px]">
           {vacante.instrucciones && (
             <p className="mb-4 rounded-tarjeta border-px border-line bg-off p-3 text-sm text-ink-2">
               <strong className="text-ink">Cómo postularte:</strong> {vacante.instrucciones}
