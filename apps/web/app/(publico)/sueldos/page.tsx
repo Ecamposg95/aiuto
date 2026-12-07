@@ -37,9 +37,21 @@ export default async function Sueldos() {
       </p>
 
       {filas.length === 0 ? (
-        <p className="mt-7 border-t-px border-line pt-5 text-ink-2">
-          Todavía no hay vacantes abiertas de donde sacar cifras.
-        </p>
+        <div className="mt-7 rounded-[18px] border-px border-line bg-off p-5 sm:p-6">
+          <p className="text-h3">Todavía no hay vacantes abiertas de donde sacar cifras</p>
+          <p className="mt-2 max-w-[60ch] text-ink-2">
+            Las cifras aparecen solas en cuanto haya al menos {MUESTRA_MINIMA} vacantes abiertas
+            en una categoría. No las rellenamos con estimaciones mientras tanto.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link href="/empresas/registro" className="btn">
+              Publicar una vacante
+            </Link>
+            <Link href="/bolsa" className="btn-secundario">
+              Ir a la bolsa
+            </Link>
+          </div>
+        </div>
       ) : (
         <>
           <section className="mt-8">
@@ -50,9 +62,12 @@ export default async function Sueldos() {
                 {`Ninguna categoría llega todavía a ${MUESTRA_MINIMA} vacantes abiertas, que es el mínimo que nos pusimos para publicar una cifra.`}
               </p>
             ) : (
-              <ul className="mt-2">
+              <ul className="mt-5 grid gap-4 md:grid-cols-2">
                 {conDatos.map(({ categoria, resumen }) => (
-                  <li key={categoria.id} className="border-b-px border-line-soft py-5">
+                  <li
+                    key={categoria.id}
+                    className="rounded-[18px] border-px border-line bg-white p-5"
+                  >
                     <div className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2">
                       <div>
                         <Link
@@ -66,26 +81,27 @@ export default async function Sueldos() {
                           {resumen.muestras === 1 ? 'vacante abierta' : 'vacantes abiertas'}
                         </p>
                       </div>
-                      <p className="text-metric">{pesos(resumen.mediana)}</p>
+                      <p className="cifras text-metric">{pesos(resumen.mediana)}</p>
                     </div>
 
                     {/* La barra ubica la mediana dentro del rango observado. */}
                     <div
-                      className="mt-4 h-2 w-full"
+                      className="mt-4 h-2 w-full overflow-hidden rounded-full"
                       style={{ backgroundColor: categoria.colorTint }}
                       role="img"
                       aria-label={`De ${pesos(resumen.min)} a ${pesos(resumen.max)}, con la mitad en ${pesos(resumen.mediana)}`}
                     >
                       <div
-                        className="h-2"
+                        className="h-2 rounded-full"
                         style={{
                           backgroundColor: categoria.color,
                           width: `${Math.max(2, Math.min(100, ((resumen.mediana - resumen.min) / Math.max(1, resumen.max - resumen.min)) * 100))}%`,
                         }}
                       />
                     </div>
-                    <p className="mt-2 text-sm text-ink-2">
-                      De {pesos(resumen.min)} a {pesos(resumen.max)}
+                    <p className="cifras mt-2 flex justify-between text-sm text-ink-2">
+                      <span>{pesos(resumen.min)}</span>
+                      <span>{pesos(resumen.max)}</span>
                     </p>
                   </li>
                 ))}
@@ -119,7 +135,7 @@ export default async function Sueldos() {
           <h2 className="label border-b-px border-line pb-2">Empresas que están contratando</h2>
           <ul className="mt-4 grid gap-x-5 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
             {empresas.map((e) => (
-              <li key={e.id} className="border-t-px border-line pt-3">
+              <li key={e.id} className="rounded-tarjeta border-px border-line bg-white p-4">
                 <Link href={`/empresa/${e.slug}`} className="text-h4 hover:text-purple">
                   {e.nombre}
                 </Link>
@@ -134,11 +150,31 @@ export default async function Sueldos() {
         </section>
       )}
 
-      <p className="mt-8 max-w-[62ch] border-t-px border-line pt-5 text-sm text-ink-2">
-        Sólo se cuentan vacantes abiertas y vigentes. Los sueldos por hora, por semana y
-        quincenales se convierten a mensuales con la jornada máxima de ley para poder
-        compararlos.
-      </p>
+      <section className="mt-8">
+        <h2 className="label border-b-px border-line pb-2">Cómo sale cada cifra</h2>
+        <ol className="mt-4 grid gap-4 md:grid-cols-3">
+          {[
+            [
+              'Sólo vacantes vigentes',
+              'Se cuentan las vacantes abiertas en AIUTO, con el sueldo que la empresa publicó. Al cerrarse, dejan de contar.',
+            ],
+            [
+              `Mínimo ${MUESTRA_MINIMA} vacantes`,
+              `Una categoría muestra cifra cuando tiene ${MUESTRA_MINIMA} o más vacantes abiertas. Con menos, un número sonaría a dato sin serlo.`,
+            ],
+            [
+              'Todo llevado al mes',
+              'Los sueldos por hora, por semana y quincenales se convierten a mensuales con la jornada máxima de ley. La cifra grande es la mediana: la mitad paga más y la mitad menos.',
+            ],
+          ].map(([titulo, texto], i) => (
+            <li key={titulo} className="rounded-tarjeta border-px border-line bg-white p-5">
+              <span className="cifras text-sm text-neutral">0{i + 1}</span>
+              <p className="mt-2 text-h4">{titulo}</p>
+              <p className="mt-2 text-sm text-ink-2">{texto}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
     </div>
   )
 }
