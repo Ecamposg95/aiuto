@@ -1,14 +1,9 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import {
-  formatearSueldo,
-  etiquetaModalidad,
-  etiquetaSeguroSocial,
-  resumirSueldos,
-  MUESTRA_MINIMA,
-} from '@aiuto/core'
+import { resumirSueldos, MUESTRA_MINIMA } from '@aiuto/core'
 import { empresaPorSlug } from '@/lib/consultas'
+import { TarjetaVacante } from '@/components/TarjetaVacante'
 
 export const dynamic = 'force-dynamic'
 
@@ -34,6 +29,7 @@ export default async function Empresa({ params }: { params: Promise<{ slug: stri
   if (!empresa) notFound()
 
   const resumen = resumirSueldos(empresa.vacantes)
+  const ahora = new Date()
 
   return (
     <div className="wrap py-7">
@@ -46,11 +42,11 @@ export default async function Empresa({ params }: { params: Promise<{ slug: stri
       {empresa.ubicacion && <p className="mt-2 text-lead text-ink-2">{empresa.ubicacion}</p>}
 
       {/* Lo que esta empresa paga, según lo que ella misma publicó. */}
-      <section className="mt-7 rounded-tarjeta border-px border-line bg-white p-5">
+      <section className="mt-7 rounded-[18px] border-px border-line bg-off p-5 sm:p-6">
         <h2 className="label">Lo que paga esta empresa</h2>
         {resumen.suficiente ? (
           <>
-            <p className="mt-4 text-metric">{pesos(resumen.mediana)}</p>
+            <p className="cifras mt-4 text-metric">{pesos(resumen.mediana)}</p>
             <p className="mt-1 text-ink-2">
               {`es el sueldo de en medio de sus ${resumen.muestras} vacantes abiertas, al mes`}
             </p>
@@ -73,26 +69,10 @@ export default async function Empresa({ params }: { params: Promise<{ slug: stri
             {empresa.vacantes.length}{' '}
             {empresa.vacantes.length === 1 ? 'vacante abierta' : 'vacantes abiertas'}
           </h2>
-          <ul>
+          <ul className="mt-5 grid gap-4 md:grid-cols-2">
             {empresa.vacantes.map((v) => (
-              <li key={v.id} className="border-b-px border-line-soft">
-                <Link href={`/bolsa/${v.slug}`} className="group block py-5 transition hover:bg-off">
-                  <span
-                    className="rounded-full px-3 py-1 text-label uppercase"
-                    style={{ backgroundColor: v.category.colorTint, color: v.category.colorDark }}
-                  >
-                    {v.category.corto}
-                  </span>
-                  <h3 className="mt-3 text-h3 group-hover:text-purple">{v.puesto}</h3>
-                  <p className="mt-1 text-ink-2">
-                    {v.ubicacion} · {etiquetaModalidad(v.modalidad)}
-                  </p>
-                  <p className="mt-2 text-h4">{formatearSueldo(v)}</p>
-                  <p className="mt-1 text-sm text-ink-2">
-                    {etiquetaSeguroSocial(v.seguroSocial, v.seguroSocialPct)} ·{' '}
-                    {v.numEntrevistas} {v.numEntrevistas === 1 ? 'entrevista' : 'entrevistas'}
-                  </p>
-                </Link>
+              <li key={v.id}>
+                <TarjetaVacante v={v} ahora={ahora} titulo="h3" />
               </li>
             ))}
           </ul>
