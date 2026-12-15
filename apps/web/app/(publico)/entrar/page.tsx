@@ -33,7 +33,7 @@ export default async function Entrar({
           <p className="mt-3 text-ink-2">Con tu cuenta ves en qué va cada postulación tuya.</p>
 
           {cambiada === '1' && (
-            <p role="status" className="mt-5 border-px border-capital-humano bg-capital-humano-tint p-3 text-sm">
+            <p role="status" className="mt-5 rounded-tarjeta border-px border-capital-humano bg-capital-humano-tint p-3 text-sm">
               Listo. Entra con tu contraseña nueva.
             </p>
           )}
@@ -56,25 +56,57 @@ export default async function Entrar({
         </div>
 
         {/* En vez de decoración, lo que hay hoy del otro lado de la puerta. */}
-        <aside className="border-t-px border-line pt-6 lg:border-l-px lg:border-line lg:border-t-0 lg:pl-7 lg:pt-0">
-          <p className="text-h3">Mientras tanto, esto es lo que hay abierto</p>
-
-          <dl className="mt-6">
-            <div className="border-t-px border-line py-4">
-              <dd className="cifra">{vacantes.length}</dd>
-              <dt className="mt-1 text-ink-2">vacantes abiertas, todas con sueldo publicado</dt>
-            </div>
-            {sueldos.suficiente && (
-              <div className="border-t-px border-line py-4">
-                <dd className="cifra">{`$${sueldos.mediana.toLocaleString('es-MX')}`}</dd>
-                <dt className="mt-1 text-ink-2">paga la vacante de en medio, al mes</dt>
-              </div>
+        <aside className="lg:sticky lg:top-[96px] lg:self-start">
+          <div className="rounded-[18px] border-px border-line bg-off p-5 sm:p-6">
+            {vacantes.length > 0 ? (
+              <>
+                <p className="label">Mientras tanto, esto es lo que hay abierto</p>
+                <dl className="mt-5 grid gap-3 sm:grid-cols-2">
+                  <div className="kpi px-4 py-4">
+                    <dd className="cifra">{vacantes.length}</dd>
+                    <dt className="mt-1 text-ink-2">
+                      {vacantes.length === 1
+                        ? 'vacante abierta, con sueldo publicado'
+                        : 'vacantes abiertas, todas con sueldo publicado'}
+                    </dt>
+                  </div>
+                  {sueldos.suficiente && (
+                    <div className="kpi px-4 py-4">
+                      <dd className="cifra">{`$${sueldos.mediana.toLocaleString('es-MX')}`}</dd>
+                      <dt className="mt-1 text-ink-2">paga la vacante de en medio, al mes</dt>
+                    </div>
+                  )}
+                </dl>
+                <Link href="/bolsa" className="btn-secundario mt-5 bg-white">
+                  Verlas sin cuenta
+                </Link>
+              </>
+            ) : (
+              // Sin vacantes todavía: un "0 vacantes" no le dice nada a nadie.
+              <>
+                <p className="label">Mientras tanto</p>
+                <ul className="mt-5 grid gap-3">
+                  {([
+                    ['/soluciones', 'Soluciones Empresariales', 'Especialistas en siete áreas para los retos de tu negocio.'],
+                    ['/empleabilidad', 'Empleabilidad', 'Asesoría de CV, entrevistas y búsqueda de trabajo.'],
+                    ['/empresas/registro', 'Publicar vacantes', 'Registra tu empresa para publicar en la bolsa.'],
+                  ] as const).map(([href, titulo, texto]) => (
+                    <li key={href}>
+                      <Link
+                        href={href}
+                        className="group block rounded-tarjeta border-px border-line bg-white p-4 transition hover:border-field hover:shadow-tarjeta"
+                      >
+                        <span className="text-h4 transition group-hover:text-purple">
+                          {titulo} <span aria-hidden>→</span>
+                        </span>
+                        <span className="mt-1 block text-sm text-ink-2">{texto}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
             )}
-          </dl>
-
-          <Link href="/bolsa" className="btn-secundario mt-5">
-            Verlas sin cuenta
-          </Link>
+          </div>
         </aside>
       </div>
     </div>
