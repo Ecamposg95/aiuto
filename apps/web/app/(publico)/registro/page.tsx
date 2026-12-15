@@ -52,20 +52,30 @@ export default async function Registro() {
           </p>
         </div>
 
-        <aside className="border-t-px border-line pt-6 lg:border-l-px lg:border-line lg:border-t-0 lg:pl-7 lg:pt-0">
-          <p className="text-h3">Para qué te sirve</p>
-          <dl className="mt-6">
-            {SIRVE_PARA.map(([que, detalle]) => (
-              <div key={que} className="border-t-px border-line py-4 ">
-                <dt className="text-h4">{que}</dt>
-                <dd className="mt-1 max-w-[46ch] text-ink-2">{detalle}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-5 max-w-[46ch] text-sm text-ink-2">
-            No necesitas cuenta para postularte. La cuenta sirve para no perder el hilo cuando
-            son varias.
-          </p>
+        <aside className="lg:sticky lg:top-[96px] lg:self-start">
+          <div className="rounded-[18px] border-px border-line bg-off p-5 sm:p-6">
+            <p className="label">Para qué te sirve</p>
+            <ul className="mt-5 grid gap-5">
+              {SIRVE_PARA.map(([que, detalle]) => (
+                <li key={que} className="flex gap-4">
+                  <span
+                    className="grid h-[32px] w-[32px] shrink-0 place-items-center rounded-full border-px border-line bg-white text-purple"
+                    aria-hidden
+                  >
+                    ✓
+                  </span>
+                  <div>
+                    <p className="text-h4">{que}</p>
+                    <p className="mt-1 max-w-[46ch] text-ink-2">{detalle}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 border-t-px border-line pt-4 text-sm text-ink-2">
+              No necesitas cuenta para postularte. La cuenta sirve para no perder el hilo cuando
+              son varias.
+            </p>
+          </div>
         </aside>
       </div>
     </div>

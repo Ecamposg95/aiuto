@@ -34,22 +34,30 @@ export default async function RegistroEmpresa() {
             <Link href="/entrar" className="text-purple underline">Entrar</Link>
           </p>
         </div>
-        <aside className="border-t-px border-line pt-6 lg:border-l-px lg:border-line lg:border-t-0 lg:pl-7 lg:pt-0">
-          <p className="text-h3">Cómo funciona</p>
-          <ol className="mt-6">
-            {COMO_FUNCIONA.map(([titulo, texto], i) => (
-              <li key={titulo} className="border-t-px border-line py-4">
-                <p className="text-h4">
-                  <span className="cifras text-purple">{i + 1}.</span> {titulo}
-                </p>
-                <p className="mt-1 text-ink-2">{texto}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-4 text-sm text-ink-2">
-            La publicación funciona con una licencia empresarial. Te contamos las condiciones al
-            aprobar tu cuenta.
-          </p>
+        {/* Fija al costado mientras se llena el formulario, que es largo. */}
+        <aside className="lg:sticky lg:top-[96px] lg:self-start">
+          <div className="rounded-[18px] border-px border-line bg-off p-5 sm:p-6">
+            <p className="label">Cómo funciona</p>
+            <ol className="relative mt-5 grid gap-5">
+              {/* La línea que une los pasos. */}
+              <span className="absolute bottom-[16px] left-[16px] top-[16px] w-px bg-line" aria-hidden />
+              {COMO_FUNCIONA.map(([titulo, texto], i) => (
+                <li key={titulo} className="relative flex gap-4">
+                  <span className="cifras grid h-[32px] w-[32px] shrink-0 place-items-center rounded-full border-px border-line bg-white text-sm font-medium text-purple">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <p className="text-h4">{titulo}</p>
+                    <p className="mt-1 text-ink-2">{texto}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-6 border-t-px border-line pt-4 text-sm text-ink-2">
+              La publicación funciona con una licencia empresarial. Te contamos las condiciones al
+              aprobar tu cuenta.
+            </p>
+          </div>
         </aside>
       </div>
     </div>
