@@ -124,9 +124,7 @@ export default async function DetalleVacante({ params }: { params: Promise<{ slu
           {vacante.category.corto}
         </Link>
         {dias !== null && (
-          <span
-            className={`cifras text-sm ${dias <= 7 ? 'font-semibold text-operaciones' : 'text-neutral'}`}
-          >
+          <span className={dias <= 7 ? 'insignia insignia--riesgo' : 'cifras text-sm text-neutral'}>
             {dias === 0 ? 'Vence hoy' : `Quedan ${dias} días para postularte`}
           </span>
         )}
@@ -143,11 +141,17 @@ export default async function DetalleVacante({ params }: { params: Promise<{ slu
         , {vacante.ubicacion}
       </p>
 
+      {/* En el teléfono el formulario queda hasta abajo: un atajo para no buscarlo. */}
+      <a href="#postular" className="btn mt-5 w-full sm:w-auto lg:hidden">
+        Postularme
+      </a>
+
       <div className="mt-7 grid gap-7 lg:grid-cols-[1.15fr_.85fr] lg:items-start">
         <div className="min-w-0">
           {/* El sueldo va primero y grande: es lo que nadie más publica. */}
-          <section className="border-y-px border-line py-6">
-            <p className="cifras text-metric">{formatearSueldo(vacante)}</p>
+          <section className="rounded-[18px] border-px border-line bg-off p-5 sm:p-6">
+            <p className="label">Sueldo publicado</p>
+            <p className="cifras mt-3 text-[32px] leading-[1.05] tracking-[-.03em] font-light sm:text-metric">{formatearSueldo(vacante)}</p>
             {vacante.sueldoNeto && <p className="mt-1 text-ink-2">Neto: lo que recibes después de impuestos.</p>}
             {mercado.suficiente && (
               <p className="mt-3 max-w-[52ch] text-ink-2">
@@ -163,11 +167,11 @@ export default async function DetalleVacante({ params }: { params: Promise<{ slu
 
           <section className="mt-7">
             <h2 className="text-h3 border-b-px border-line pb-2">Lo que declara esta vacante</h2>
-            <dl className="mt-1">
+            <dl className="mt-4 grid gap-3 sm:grid-cols-2">
               {declara.map(([termino, valor]) => (
-                <div key={termino} className="border-b-px border-line-soft py-3 sm:flex sm:gap-5">
-                  <dt className="text-h4 sm:w-[11rem] sm:shrink-0">{termino}</dt>
-                  <dd className="mt-1 text-ink-2 sm:mt-0">{valor}</dd>
+                <div key={termino} className="rounded-tarjeta border-px border-line bg-white p-4">
+                  <dt className="label">{termino}</dt>
+                  <dd className="mt-2 text-ink">{valor}</dd>
                 </div>
               ))}
             </dl>
@@ -210,7 +214,7 @@ export default async function DetalleVacante({ params }: { params: Promise<{ slu
           </section>
         </div>
 
-        <div className="lg:sticky lg:top-[96px]">
+        <div id="postular" className="scroll-mt-[96px] lg:sticky lg:top-[96px]">
           {vacante.instrucciones && (
             <p className="mb-4 rounded-tarjeta border-px border-line bg-off p-3 text-sm text-ink-2">
               <strong className="text-ink">Cómo postularte:</strong> {vacante.instrucciones}
